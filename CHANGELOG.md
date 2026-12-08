@@ -1,5 +1,8 @@
 # Changelog
 ## Unreleased
+### Changed
+- Pipeline: replace the generated `analysis-*`, `postpro-*`, and `viz-*` stages with three stages iterating over an `analyses` parameter, with Calkit detecting each analysis class's inputs. Removes `calkit_stages.yaml`, `analysis_to_calkit.m`, and `update_calkit.py`.
+- CI: run the pipeline on a GitHub-hosted runner.
 
 ## [v1.5.3](https://github.com/symbiotic-engineering/MDOcean/releases/tag/v1.5.3) - 2026-11-10
 ### Added

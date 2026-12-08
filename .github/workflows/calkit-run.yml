@@ -23,9 +23,13 @@ concurrency:
 jobs:
   main:
     name: Run
-    runs-on: self-hosted
-    timeout-minutes: 1440 # 24 hours
+    runs-on: ubuntu-latest
+    timeout-minutes: 360 # GitHub-hosted limit
     steps:
+      - name: Free disk space for MATLAB and DVC data
+        uses: jlumbroso/free-disk-space@v2.0.0
+        with:
+          large-packages: false
       - name: Setup temp environment
         shell: bash
         run: |
@@ -199,7 +203,7 @@ jobs:
         uses: codecov/codecov-action@v5
         if: always() && (steps.run_calkit_tests.conclusion == 'success' || steps.run_calkit_tests.conclusion == 'failure')
         with:
-          fail_ci_if_error: true
+          fail_ci_if_error: ${{ github.repository == 'symbiotic-engineering/MDOcean' }}
           directory: code-coverage
           token: ${{ secrets.CODECOV_TOKEN }}
           use_oidc: true
@@ -208,7 +212,7 @@ jobs:
         uses: codecov/codecov-action@v5
         if: always() && (steps.run_calkit_tests.conclusion == 'success' || steps.run_calkit_tests.conclusion == 'failure')
         with:
-          fail_ci_if_error: true
+          fail_ci_if_error: ${{ github.repository == 'symbiotic-engineering/MDOcean' }}
           directory: test-results
           report_type: test_results
           token: ${{ secrets.CODECOV_TOKEN }}
