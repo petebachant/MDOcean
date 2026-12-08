@@ -39,6 +39,23 @@ environments:
   bibtex-conda:
     path: dev/latex/environment.yml
     kind: conda
+  matlab:
+    kind: matlab
+    release: ">=R2024b"
+    products:
+      - Parallel Computing Toolbox
+      - Global Optimization Toolbox
+      - Optimization Toolbox
+      - Statistics and Machine Learning Toolbox
+      - MATLAB Report Generator
+      - Simulink
+      - Simscape
+      - Simscape Multibody
+      - Curve Fitting Toolbox
+      - Image Processing Toolbox
+    add_path:
+      - path: mdocean
+        exclude: [simulation/modules/OpenFLASH]
 requirements:
   - docker
   # - matlab
@@ -131,9 +148,9 @@ pipeline:
       outputs:
         - path: mdocean/plots/non_matlab_figs/img/{name}.png
     make-drag-integral:
-      kind: shell-command
-      environment: _system
-      command: ./mymatlab "add_mdocean_path(); make_drag_integral"
+      kind: matlab-command
+      environment: matlab
+      command: make_drag_integral
       inputs:
         - ./mdocean/inputs/make_drag_integral.m
         - ./mdocean/simulation/modules/dynamics/make_drag_integral_LUT.m
@@ -141,9 +158,9 @@ pipeline:
       outputs:
         - ./mdocean/inputs/drag_integral.mat
     make-var-bounds:
-      kind: shell-command
-      environment: _system
-      command: ./mymatlab "add_mdocean_path(); b = var_bounds(); save('./mdocean/inputs/var_bounds.mat','b');"
+      kind: matlab-command
+      environment: matlab
+      command: b = var_bounds(); save('./mdocean/inputs/var_bounds.mat','b');
       inputs:
         - ./mdocean/inputs/var_bounds.m
         - ./mdocean/inputs/parameters.m
@@ -165,8 +182,8 @@ pipeline:
           storage: git
     analysis:
       kind: matlab-command
-      environment: _system
-      command: add_mdocean_path(); obj={analysis}; obj.run_analysis();
+      environment: matlab
+      command: obj={analysis}; obj.run_analysis();
       iterate_over:
         - arg_name: analysis
           values:
@@ -184,8 +201,8 @@ pipeline:
         - results/{analysis}/intermed.mat
     postpro:
       kind: matlab-command
-      environment: _system
-      command: add_mdocean_path(); obj={analysis}; obj.run_all_from_load();
+      environment: matlab
+      command: obj={analysis}; obj.run_all_from_load();
       iterate_over:
         - arg_name: analysis
           values:
@@ -231,9 +248,10 @@ pipeline:
       inputs:
         - from_stage_outputs: postpro
     test-aor:
-      kind: shell-command
-      environment: _system
-      command: ./mymatlab "add_mdocean_path(); addpath('tests'); run_tests('AOR')"
+      kind: matlab-command
+      environment: matlab
+      matlab_path: tests
+      command: run_tests('AOR')
       inputs:
         - from_stage_outputs: analysis
         - tests/
@@ -244,9 +262,10 @@ pipeline:
         - path: code-coverage/aor/
           storage: dvc-zip
     test-re:
-      kind: shell-command
-      environment: _system
-      command: ./mymatlab "add_mdocean_path(); addpath('tests'); run_tests('RE')"
+      kind: matlab-command
+      environment: matlab
+      matlab_path: tests
+      command: run_tests('RE')
       inputs:
         - from_stage_outputs: analysis
         - tests/
@@ -267,8 +286,8 @@ pipeline:
           storage: git
         - mdocean/plots/non_matlab_figs/pdf/xdsm.pdf
     move-re-results:
-      kind: shell-command
-      environment: _system
+      kind: matlab-command
+      environment: matlab
       inputs:
         - results/ReadNonMatlabFigs/
         - results/DesignSpaceExploration/
@@ -289,10 +308,10 @@ pipeline:
       outputs:
         - pubs/renewable-energy-mdo/figs/from-matlab/
         - pubs/renewable-energy-mdo/tables/from-matlab/
-      command: ./mymatlab "add_mdocean_path(); move_results_to_pubs('RE');"
+      command: move_results_to_pubs('RE');
     move-aor-results:
-      kind: shell-command
-      environment: _system
+      kind: matlab-command
+      environment: matlab
       inputs:
         - results/DragIntegral/
         - results/FitOlaya/
@@ -320,7 +339,7 @@ pipeline:
       outputs:
         - pubs/applied-ocean-research-model/figs/from-matlab/
         - pubs/applied-ocean-research-model/tables/from-matlab/
-      command: ./mymatlab "add_mdocean_path(); move_results_to_pubs('AOR');"
+      command: move_results_to_pubs('AOR');
     aor-results-to-latex:
       kind: json-to-latex
       inputs:

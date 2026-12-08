@@ -49,25 +49,26 @@ stages:
     desc: Automatically generated from the 'mermaid-make-pngs' stage in
       calkit.yaml. Changes made here will be overwritten.
   make-drag-integral:
-    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
-      make_drag_integral\""
+    cmd: calkit matlab -e matlab -c "make_drag_integral"
     deps:
       - ./mdocean/inputs/make_drag_integral.m
       - ./mdocean/simulation/modules/dynamics/make_drag_integral_LUT.m
       - ./mdocean/simulation/modules/dynamics/compute_drag_integral.m
+      - .calkit/env-locks/matlab.json
     outs:
       - ./mdocean/inputs/drag_integral.mat
     desc: Automatically generated from the 'make-drag-integral' stage in
       calkit.yaml. Changes made here will be overwritten.
   make-var-bounds:
-    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path(); b =
-      var_bounds(); save('./mdocean/inputs/var_bounds.mat','b');\""
+    cmd: calkit matlab -e matlab -c "b = var_bounds();
+      save('./mdocean/inputs/var_bounds.mat','b');"
     deps:
       - ./mdocean/inputs/var_bounds.m
       - ./mdocean/inputs/parameters.m
       - ./mdocean/inputs/drag_integral.mat
       - ./mdocean/optimization/find_nominal_inputs.m
       - ./mdocean/plots/util/remove_underscores.m
+      - .calkit/env-locks/matlab.json
     outs:
       - ./mdocean/inputs/var_bounds.mat
     desc: Automatically generated from the 'make-var-bounds' stage in
@@ -88,10 +89,11 @@ stages:
     desc: Automatically generated from the 'build-symbol-glossary-shared' stage
       in calkit.yaml. Changes made here will be overwritten.
   analysis/detect-inputs:
-    cmd: calkit detect stage-inputs analysis --key 92dffff22f16
+    cmd: calkit detect stage-inputs analysis --key e49fee7f7add
     deps:
       - mdocean/analysis/GenericAnalysis.m
       - mdocean/analysis/@AllFigCompare/analysis_fcn.m
+      - .calkit/env-locks/matlab.json
       - mdocean/analysis/@Comparison/analysis_fcn.m
       - mdocean/analysis/@Constraints/analysis_fcn.m
       - mdocean/analysis/@Cost/analysis_fcn.m
@@ -215,8 +217,7 @@ stages:
     desc: Automatically generated from the 'analysis/detect-inputs' stage in
       calkit.yaml. Changes made here will be overwritten.
   analysis:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path();
-      obj=${item.analysis}; obj.run_analysis();"
+    cmd: calkit matlab -e matlab -c "obj=${item.analysis}; obj.run_analysis();"
     deps:
       - mdocean/inputs/validation/RM3-CBS.xlsx
       - mdocean/inputs/drag_integral.mat
@@ -225,6 +226,7 @@ stages:
         CSV.csv
       - dev/hydro_coeffs/damping_plate/
       - .calkit/detected-inputs/analysis/${item.analysis}.json
+      - .calkit/env-locks/matlab.json
     outs:
       - results/${item.analysis}/intermed.mat
     matrix:
@@ -262,10 +264,11 @@ stages:
     desc: Automatically generated from the 'analysis' stage in calkit.yaml.
       Changes made here will be overwritten.
   postpro/detect-inputs:
-    cmd: calkit detect stage-inputs postpro --key 9ca2d8518e0c
+    cmd: calkit detect stage-inputs postpro --key 16f07b83177f
     deps:
       - mdocean/analysis/GenericAnalysis.m
       - mdocean/analysis/@AllFigCompare/post_process_fcn.m
+      - .calkit/env-locks/matlab.json
       - mdocean/analysis/@Comparison/post_process_fcn.m
       - mdocean/analysis/@Constraints/post_process_fcn.m
       - mdocean/analysis/@Cost/post_process_fcn.m
@@ -389,8 +392,8 @@ stages:
     desc: Automatically generated from the 'postpro/detect-inputs' stage in
       calkit.yaml. Changes made here will be overwritten.
   postpro:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path();
-      obj=${item.analysis}; obj.run_all_from_load();"
+    cmd: calkit matlab -e matlab -c "obj=${item.analysis};
+      obj.run_all_from_load();"
     deps:
       - results/${item.analysis}/intermed.mat
       - mdocean/inputs/validation/RM3-CBS.xlsx
@@ -401,6 +404,7 @@ stages:
       - mdocean/plots/non_matlab_figs/img/
       - mdocean/plots/non_matlab_figs/pdf/
       - .calkit/detected-inputs/postpro/${item.analysis}.json
+      - .calkit/env-locks/matlab.json
     outs:
       - results/${item.analysis}/end.json:
           cache: false
@@ -620,11 +624,11 @@ stages:
     desc: Automatically generated from the 'all-postpro' stage in calkit.yaml.
       Changes made here will be overwritten.
   test-aor:
-    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
-      addpath('tests'); run_tests('AOR')\""
+    cmd: calkit matlab -e matlab -p tests -c "run_tests('AOR')"
     deps:
       - tests/
       - mdocean/
+      - .calkit/env-locks/matlab.json
       - results/AllFigCompare/intermed.mat
       - results/Comparison/intermed.mat
       - results/Constraints/intermed.mat
@@ -665,11 +669,11 @@ stages:
     desc: Automatically generated from the 'test-aor' stage in calkit.yaml.
       Changes made here will be overwritten.
   test-re:
-    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
-      addpath('tests'); run_tests('RE')\""
+    cmd: calkit matlab -e matlab -p tests -c "run_tests('RE')"
     deps:
       - tests/
       - mdocean/
+      - .calkit/env-locks/matlab.json
       - results/AllFigCompare/intermed.mat
       - results/Comparison/intermed.mat
       - results/Constraints/intermed.mat
@@ -726,8 +730,7 @@ stages:
     desc: Automatically generated from the 'pyxdsm' stage in calkit.yaml.
       Changes made here will be overwritten.
   move-re-results:
-    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
-      move_results_to_pubs('RE');\""
+    cmd: calkit matlab -e matlab -c "move_results_to_pubs('RE');"
     deps:
       - results/ReadNonMatlabFigs/
       - results/DesignSpaceExploration/
@@ -745,14 +748,14 @@ stages:
       - mdocean/plots/fig_tab_pub_mapping.m
       - mdocean/plots/move_results_to_pubs.m
       - mdocean/plots/non_matlab_figs/pdf/
+      - .calkit/env-locks/matlab.json
     outs:
       - pubs/renewable-energy-mdo/figs/from-matlab/
       - pubs/renewable-energy-mdo/tables/from-matlab/
     desc: Automatically generated from the 'move-re-results' stage in
       calkit.yaml. Changes made here will be overwritten.
   move-aor-results:
-    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
-      move_results_to_pubs('AOR');\""
+    cmd: calkit matlab -e matlab -c "move_results_to_pubs('AOR');"
     deps:
       - results/DragIntegral/
       - results/FitOlaya/
@@ -776,6 +779,7 @@ stages:
       - mdocean/plots/fig_tab_pub_mapping.m
       - mdocean/plots/move_results_to_pubs.m
       - mdocean/plots/non_matlab_figs/pdf/
+      - .calkit/env-locks/matlab.json
     outs:
       - pubs/applied-ocean-research-model/figs/from-matlab/
       - pubs/applied-ocean-research-model/tables/from-matlab/
