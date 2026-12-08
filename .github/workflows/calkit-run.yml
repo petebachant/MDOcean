@@ -69,7 +69,7 @@ jobs:
         with:
           node-version: '24'
       - name: Install Calkit
-        run: uv tool install git+https://github.com/calkit/calkit.git@rmccabe-dvc-pull-warn
+        run: uv tool install git+https://github.com/calkit/calkit.git@generated-stages
         #run: uv tool install --upgrade calkit-python
       - name: Setup jq
         uses: dcarbone/install-jq-action@v3
@@ -112,24 +112,12 @@ jobs:
       #     curl -v --max-time 5 telnet://${{ env.MLM_LICENSE_FILE }}
       #   if: always()
       
-      - name: Generate calkit_stages.yaml
+      - name: Run Calkit build publications
+        id: run_calkit_build
         uses: lntutor/run-action@fix/pull-subprojects
         with:
           dvc_token: ${{ secrets.CALKIT_DVC_TOKEN }}
-          run_args: make-calkit-stages
-          save: false
-          cache_dvc: false
-      - name: Use calkit_stages.yaml to update calkit.yaml
-        run: python mdocean/analysis/update_calkit.py
-      - name: add any newly generated .ipynb files to git
-        run: git add results/fig_notebooks/*.ipynb
-        
-      - name: Run Calkit build publications
-        id: run_calkit_build
-        uses: calkit/run-action@v2
-        with:
           run_args: --keep-going --log build-AOR-paper view-aor-figs view-re-figs build-RE-paper all-viz check-dup-json-keys build-dissertation
-          pull_dvc: false
           save: false
           cache_dvc: false
       - name: calkit save build publications
@@ -154,7 +142,7 @@ jobs:
           fi
 
           calkit dvc pull
-          calkit save dvc.lock dvc.yaml .calkit/ calkit.yaml calkit_stages.yaml pubs/applied-ocean-research-model/numeric-results.tex pubs/renewable-energy-mdo/numeric-results.tex mdocean/plots/non_matlab_figs/img/taxonomy.svg mdocean/plots/non_matlab_figs/xdsm.tikz mdocean/plots/non_matlab_figs/xdsm.tex results/**/end.json results/**/*.tex -m "Run pipeline"
+          calkit save dvc.lock dvc.yaml .calkit/ calkit.yaml pubs/applied-ocean-research-model/numeric-results.tex pubs/renewable-energy-mdo/numeric-results.tex mdocean/plots/non_matlab_figs/img/taxonomy.svg mdocean/plots/non_matlab_figs/xdsm.tikz mdocean/plots/non_matlab_figs/xdsm.tex results/**/end.json results/**/*.tex -m "Run pipeline"
           PUSH_STATUS=$?
 
           if [ $PUSH_STATUS -ne 0 ]; then
