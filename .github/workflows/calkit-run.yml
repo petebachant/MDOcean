@@ -66,6 +66,12 @@ jobs:
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git remote set-url origin https://github-actions[bot]:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
           git config merge.dvclock.driver "python dev/dvc_lock_merge.py %O %A %B"
+      # OpenFLASH's notebooks use Matplotlib's usetex, which its environments
+      # don't provide a LaTeX for
+      - name: Install LaTeX for OpenFLASH notebooks
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-fonts-recommended cm-super dvipng
       - name: Setup uv
         uses: astral-sh/setup-uv@v7
       - name: Install node.js (required for uv builds of calkit)

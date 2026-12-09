@@ -199,10 +199,11 @@ pipeline:
     # Writes the non-code inputs and the outputs each analysis class
     # declares to dev/calkit/<class>/, for the two stages below
     list-analysis-paths:
-      kind: matlab-script
+      kind: matlab-command
       environment: matlab
-      script_path: mdocean/analysis/analysis_to_calkit.m
-      detect_inputs: true
+      # Run from the project's folder, which a script stage wouldn't be
+      command: analysis_to_calkit
+      detect_inputs: mdocean/analysis/analysis_to_calkit.m
       inputs:
         - mdocean/analysis/
         - mdocean/inputs/drag_integral.mat

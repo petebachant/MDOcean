@@ -229,7 +229,7 @@ stages:
     desc: Automatically generated from the 'build-symbol-glossary-shared' stage
       in calkit.yaml. Changes made here will be overwritten.
   list-analysis-paths/detect-inputs:
-    cmd: calkit detect stage-inputs list-analysis-paths --key c1fad351f732
+    cmd: calkit detect stage-inputs list-analysis-paths --key 7492f6ca8702
     deps:
       - mdocean/analysis/analysis_to_calkit.m
       - .calkit/env-locks/matlab.json
@@ -240,9 +240,8 @@ stages:
     desc: Automatically generated from the 'list-analysis-paths/detect-inputs'
       stage in calkit.yaml. Changes made here will be overwritten.
   list-analysis-paths:
-    cmd: calkit matlab -e matlab mdocean/analysis/analysis_to_calkit.m
+    cmd: calkit matlab -e matlab -c "analysis_to_calkit"
     deps:
-      - mdocean/analysis/analysis_to_calkit.m
       - mdocean/analysis/
       - mdocean/inputs/drag_integral.mat
       - .calkit/detected-inputs/list-analysis-paths.json
