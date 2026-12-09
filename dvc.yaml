@@ -1,4 +1,143 @@
 stages:
+  OpenFLASH:
+    cmd: calkit dvc repro
+    wdir: mdocean/simulation/modules/OpenFLASH
+    always_changed: true
+    deps:
+      - .calkit/env-locks/openflash-on-branch
+      - .calkit/env-locks/openflash-on-main
+      - .calkit/env-locks/tex
+      - .calkit/local/file-parts/calkit.yaml/pipeline.json
+      - .calkit/notebooks/cleaned/analysis/convergence-results.ipynb
+      - .calkit/notebooks/cleaned/analysis/low_m0_plots.ipynb
+      - .calkit/notebooks/cleaned/analysis/slant_data_plots.ipynb
+      - .calkit/notebooks/cleaned/analysis/sparsity_plots.ipynb
+      - .calkit/notebooks/cleaned/analysis/timing_data_generation.ipynb
+      - .calkit/notebooks/cleaned/analysis/timing_plots.ipynb
+      - .calkit/notebooks/cleaned/analysis/validation_with_capytaine_plots.ipynb
+      - analysis/capytaine_generator.py
+      - analysis/data/potential-slants.pkl
+      - analysis/data/slants.pkl
+      - analysis/data/slope-slants.pkl
+      - analysis/sea-lab-utils
+      - dev/python/limiting-cases/low_m0.py
+      - package/src
+      - pubs/JFM/FLMguide.tex
+      - pubs/JFM/JFM-FLM_Au.cls
+      - pubs/JFM/becca-zotero-refs.bib
+      - pubs/JFM/figs/graph_abstract.tex
+      - pubs/JFM/glossary/glossary-acronyms.tex
+      - pubs/JFM/glossary/glossary-setup.tex
+      - pubs/JFM/glossary/glossary-symbols-jfm.tex
+      - pubs/JFM/glossary/glossary-symbols-shared.tex
+      - pubs/JFM/jfm-appendix.tex
+      - pubs/JFM/jfm.bib
+      - pubs/JFM/jfm.bst
+      - pubs/JFM/lineno-FLM.sty
+      - pubs/JFM/zotero-meem-refs.bib
+    outs:
+      - .calkit/notebooks/executed/analysis/convergence-results.ipynb:
+          cache: false
+          persist: true
+      - .calkit/notebooks/executed/analysis/low_m0_plots.ipynb:
+          cache: false
+          persist: true
+      - .calkit/notebooks/executed/analysis/slant_data_plots.ipynb:
+          cache: false
+          persist: true
+      - .calkit/notebooks/executed/analysis/sparsity_plots.ipynb:
+          cache: false
+          persist: true
+      - .calkit/notebooks/executed/analysis/timing_data_generation.ipynb:
+          cache: false
+          persist: true
+      - .calkit/notebooks/executed/analysis/timing_plots.ipynb:
+          cache: false
+          persist: true
+      - .calkit/notebooks/executed/analysis/validation_with_capytaine_plots.ipynb:
+          cache: false
+          persist: true
+      - .calkit/notebooks/html/analysis/convergence-results.html:
+          cache: false
+          persist: true
+      - .calkit/notebooks/html/analysis/low_m0_plots.html:
+          cache: false
+          persist: true
+      - .calkit/notebooks/html/analysis/slant_data_plots.html:
+          cache: false
+          persist: true
+      - .calkit/notebooks/html/analysis/sparsity_plots.html:
+          cache: false
+          persist: true
+      - .calkit/notebooks/html/analysis/timing_data_generation.html:
+          cache: false
+          persist: true
+      - .calkit/notebooks/html/analysis/timing_plots.html:
+          cache: false
+          persist: true
+      - .calkit/notebooks/html/analysis/validation_with_capytaine_plots.html:
+          cache: false
+          persist: true
+      - analysis/data/timing.pkl:
+          cache: false
+          persist: true
+      - pubs/JFM/FLMguide.pdf:
+          cache: false
+          persist: true
+      - pubs/JFM/figs/A_sparsity_plot.pdf:
+          cache: false
+          persist: true
+      - pubs/JFM/figs/Along-Outline.pdf:
+          cache: false
+          persist: true
+      - pubs/JFM/figs/B_sparsity_plot.pdf:
+          cache: false
+          persist: true
+      - pubs/JFM/figs/C_sparsity_plot.pdf:
+          cache: false
+          persist: true
+      - pubs/JFM/figs/Cross-Section-Potential-Slant.pdf:
+          cache: false
+          persist: true
+      - pubs/JFM/figs/MEEM-CPT-Slant-Freq.pdf:
+          cache: false
+          persist: true
+      - pubs/JFM/figs/MEEM-CPT-Speed-Comparison.pdf:
+          cache: false
+          persist: true
+      - pubs/JFM/figs/MEEM-CPT-Time-Matrix-Comparison.pdf:
+          cache: false
+          persist: true
+      - pubs/JFM/figs/MEEM-Comp-Distribution.pdf:
+          cache: false
+          persist: true
+      - pubs/JFM/figs/MEEM-Low-Freq.pdf:
+          cache: false
+          persist: true
+      - pubs/JFM/figs/MEEM_vs_Capytaine_Nonslant_Validation.pdf:
+          cache: false
+          persist: true
+      - pubs/JFM/figs/Vary-Slopes.pdf:
+          cache: false
+          persist: true
+      - pubs/JFM/figs/alpha-beta-explanation.pdf:
+          cache: false
+          persist: true
+      - pubs/JFM/figs/alpha-beta-to-trend.pdf:
+          cache: false
+          persist: true
+      - pubs/JFM/figs/convergence-fit-assessment.pdf:
+          cache: false
+          persist: true
+      - pubs/JFM/figs/graph_abstract.log:
+          cache: false
+          persist: true
+      - pubs/JFM/figs/graph_abstract.pdf:
+          cache: false
+          persist: true
+    desc: Automatically generated wrapper for subproject
+      'mdocean/simulation/modules/OpenFLASH'. Changes made here will be
+      overwritten.
   svg2pdf:
     cmd: calkit xenv -n inkscape --no-check -- inkscape ${item.name}.svg
       --export-type=pdf --export-filename=${item.name}.pdf
@@ -82,47 +221,103 @@ stages:
       - pubs/renewable-energy-mdo/symbol-glossary-re.tex
       - mdocean/simulation/modules/OpenFLASH/pubs/JFM/symbol-glossary-jfm.tex
       - .calkit/env-locks/pubs
+      - .calkit/env-locks/pubs-tex.json
     outs:
       - pubs/dissertation/symbol-glossary-dissertation.tex:
           cache: false
           persist: false
     desc: Automatically generated from the 'build-symbol-glossary-shared' stage
       in calkit.yaml. Changes made here will be overwritten.
+  list-analysis-paths/detect-inputs:
+    cmd: calkit detect stage-inputs list-analysis-paths --key c1fad351f732
+    deps:
+      - mdocean/analysis/analysis_to_calkit.m
+      - .calkit/env-locks/matlab.json
+    outs:
+      - .calkit/detected-inputs/list-analysis-paths.json:
+          cache: false
+          persist: false
+    desc: Automatically generated from the 'list-analysis-paths/detect-inputs'
+      stage in calkit.yaml. Changes made here will be overwritten.
+  list-analysis-paths:
+    cmd: calkit matlab -e matlab mdocean/analysis/analysis_to_calkit.m
+    deps:
+      - mdocean/analysis/analysis_to_calkit.m
+      - mdocean/analysis/
+      - mdocean/inputs/drag_integral.mat
+      - .calkit/detected-inputs/list-analysis-paths.json
+      - .calkit/env-locks/matlab.json
+    outs:
+      - dev/calkit/:
+          cache: false
+          persist: false
+    desc: Automatically generated from the 'list-analysis-paths' stage in
+      calkit.yaml. Changes made here will be overwritten.
   analysis/detect-inputs:
-    cmd: calkit detect stage-inputs analysis --key e49fee7f7add
+    cmd: calkit detect stage-inputs analysis --key 498707daf9ea
     deps:
       - mdocean/analysis/GenericAnalysis.m
       - mdocean/analysis/@AllFigCompare/analysis_fcn.m
       - .calkit/env-locks/matlab.json
+      - dev/calkit/AllFigCompare/analysis-inputs.json
       - mdocean/analysis/@Comparison/analysis_fcn.m
+      - dev/calkit/Comparison/analysis-inputs.json
       - mdocean/analysis/@Constraints/analysis_fcn.m
+      - dev/calkit/Constraints/analysis-inputs.json
       - mdocean/analysis/@Cost/analysis_fcn.m
+      - dev/calkit/Cost/analysis-inputs.json
       - mdocean/analysis/@DampingPlateStructures/analysis_fcn.m
+      - dev/calkit/DampingPlateStructures/analysis-inputs.json
       - mdocean/analysis/@DescFcns/analysis_fcn.m
+      - dev/calkit/DescFcns/analysis-inputs.json
       - mdocean/analysis/@DesignSpaceExploration/analysis_fcn.m
+      - dev/calkit/DesignSpaceExploration/analysis-inputs.json
       - mdocean/analysis/@DesignVars/analysis_fcn.m
+      - dev/calkit/DesignVars/analysis-inputs.json
       - mdocean/analysis/@DragIntegral/analysis_fcn.m
+      - dev/calkit/DragIntegral/analysis-inputs.json
       - mdocean/analysis/@FitOlaya/analysis_fcn.m
+      - dev/calkit/FitOlaya/analysis-inputs.json
       - mdocean/analysis/@ForceSaturationFigFunc/analysis_fcn.m
+      - dev/calkit/ForceSaturationFigFunc/analysis-inputs.json
       - mdocean/analysis/@GradientOptimFigFunc/analysis_fcn.m
+      - dev/calkit/GradientOptimFigFunc/analysis-inputs.json
       - mdocean/analysis/@HydroCoeffFigFunc/analysis_fcn.m
+      - dev/calkit/HydroCoeffFigFunc/analysis-inputs.json
       - mdocean/analysis/@LocationSensitivity/analysis_fcn.m
+      - dev/calkit/LocationSensitivity/analysis-inputs.json
       - mdocean/analysis/@Meem/analysis_fcn.m
+      - dev/calkit/Meem/analysis-inputs.json
       - mdocean/analysis/@Multistart/analysis_fcn.m
+      - dev/calkit/Multistart/analysis-inputs.json
       - mdocean/analysis/@ParamSensitivities/analysis_fcn.m
+      - dev/calkit/ParamSensitivities/analysis-inputs.json
       - mdocean/analysis/@Parameters/analysis_fcn.m
+      - dev/calkit/Parameters/analysis-inputs.json
       - mdocean/analysis/@ParetoFigFunc/analysis_fcn.m
+      - dev/calkit/ParetoFigFunc/analysis-inputs.json
       - mdocean/analysis/@ParetoSweep/analysis_fcn.m
+      - dev/calkit/ParetoSweep/analysis-inputs.json
       - mdocean/analysis/@PtoSweep/analysis_fcn.m
+      - dev/calkit/PtoSweep/analysis-inputs.json
       - mdocean/analysis/@QPCircles/analysis_fcn.m
+      - dev/calkit/QPCircles/analysis-inputs.json
       - mdocean/analysis/@ReadNonMatlabFigs/analysis_fcn.m
+      - dev/calkit/ReadNonMatlabFigs/analysis-inputs.json
       - mdocean/analysis/@RunSingleFigFunc/analysis_fcn.m
+      - dev/calkit/RunSingleFigFunc/analysis-inputs.json
       - mdocean/analysis/@Runtime/analysis_fcn.m
+      - dev/calkit/Runtime/analysis-inputs.json
       - mdocean/analysis/@Slamming/analysis_fcn.m
+      - dev/calkit/Slamming/analysis-inputs.json
       - mdocean/analysis/@SparHydro/analysis_fcn.m
+      - dev/calkit/SparHydro/analysis-inputs.json
       - mdocean/analysis/@SweepGeoms/analysis_fcn.m
+      - dev/calkit/SweepGeoms/analysis-inputs.json
       - mdocean/analysis/@Validation/analysis_fcn.m
+      - dev/calkit/Validation/analysis-inputs.json
       - mdocean/analysis/@Wecsim/analysis_fcn.m
+      - dev/calkit/Wecsim/analysis-inputs.json
     outs:
       - .calkit/detected-inputs/analysis/AllFigCompare.json:
           cache: false
@@ -219,13 +414,10 @@ stages:
   analysis:
     cmd: calkit matlab -e matlab -c "obj=${item.analysis}; obj.run_analysis();"
     deps:
-      - mdocean/inputs/validation/RM3-CBS.xlsx
       - mdocean/inputs/drag_integral.mat
       - mdocean/inputs/var_bounds.mat
-      - mdocean/inputs/wave_conditions/Humboldt_California_Wave Resource _SAM
-        CSV.csv
-      - dev/hydro_coeffs/damping_plate/
       - .calkit/detected-inputs/analysis/${item.analysis}.json
+      - dev/calkit/${item.analysis}/analysis-outputs.json
       - .calkit/env-locks/matlab.json
     outs:
       - results/${item.analysis}/intermed.mat
@@ -263,41 +455,347 @@ stages:
         - Wecsim
     desc: Automatically generated from the 'analysis' stage in calkit.yaml.
       Changes made here will be overwritten.
+  analysis/outputs/DampingPlateStructures:
+    cmd: calkit detect stage-outputs analysis --item DampingPlateStructures
+    deps:
+      - dev/calkit/DampingPlateStructures/analysis-outputs.json
+      - results/DampingPlateStructures/intermed.mat
+    outs:
+      - results/DampingPlateStructures/intermed_figs_1.fig:
+          cache: true
+          persist: true
+      - results/DampingPlateStructures/intermed_figs_2.fig:
+          cache: true
+          persist: true
+      - results/DampingPlateStructures/intermed_figs_3.fig:
+          cache: true
+          persist: true
+    desc: Automatically generated from the
+      'analysis/outputs/DampingPlateStructures' stage in calkit.yaml. Changes
+      made here will be overwritten.
+  analysis/outputs/DescFcns:
+    cmd: calkit detect stage-outputs analysis --item DescFcns
+    deps:
+      - dev/calkit/DescFcns/analysis-outputs.json
+      - results/DescFcns/intermed.mat
+    outs:
+      - results/DescFcns/intermed_created_figs_1.fig:
+          cache: true
+          persist: true
+      - results/DescFcns/intermed_created_figs_3.fig:
+          cache: true
+          persist: true
+      - results/DescFcns/intermed_created_figs_2.fig:
+          cache: true
+          persist: true
+    desc: Automatically generated from the 'analysis/outputs/DescFcns' stage in
+      calkit.yaml. Changes made here will be overwritten.
+  analysis/outputs/ForceSaturationFigFunc:
+    cmd: calkit detect stage-outputs analysis --item ForceSaturationFigFunc
+    deps:
+      - dev/calkit/ForceSaturationFigFunc/analysis-outputs.json
+      - results/ForceSaturationFigFunc/intermed.mat
+    outs:
+      - results/ForceSaturationFigFunc/intermed_fig2_1.fig:
+          cache: true
+          persist: true
+      - results/ForceSaturationFigFunc/intermed_fig1_1.fig:
+          cache: true
+          persist: true
+    desc: Automatically generated from the
+      'analysis/outputs/ForceSaturationFigFunc' stage in calkit.yaml. Changes
+      made here will be overwritten.
+  analysis/outputs/GradientOptimFigFunc:
+    cmd: calkit detect stage-outputs analysis --item GradientOptimFigFunc
+    deps:
+      - dev/calkit/GradientOptimFigFunc/analysis-outputs.json
+      - results/GradientOptimFigFunc/intermed.mat
+    outs:
+      - results/GradientOptimFigFunc/intermed_convergence_plot_1.fig:
+          cache: true
+          persist: true
+    desc: Automatically generated from the
+      'analysis/outputs/GradientOptimFigFunc' stage in calkit.yaml. Changes made
+      here will be overwritten.
+  analysis/outputs/HydroCoeffFigFunc:
+    cmd: calkit detect stage-outputs analysis --item HydroCoeffFigFunc
+    deps:
+      - dev/calkit/HydroCoeffFigFunc/analysis-outputs.json
+      - results/HydroCoeffFigFunc/intermed.mat
+    outs:
+      - results/HydroCoeffFigFunc/intermed_created_figs_1.fig:
+          cache: true
+          persist: true
+    desc: Automatically generated from the 'analysis/outputs/HydroCoeffFigFunc'
+      stage in calkit.yaml. Changes made here will be overwritten.
+  analysis/outputs/LocationSensitivity:
+    cmd: calkit detect stage-outputs analysis --item LocationSensitivity
+    deps:
+      - dev/calkit/LocationSensitivity/analysis-outputs.json
+      - results/LocationSensitivity/intermed.mat
+    outs:
+      - results/LocationSensitivity/intermed_h_power_matrix_1.fig:
+          cache: true
+          persist: true
+      - results/LocationSensitivity/intermed_h_power_matrix_2.fig:
+          cache: true
+          persist: true
+      - results/LocationSensitivity/intermed_h_power_matrix_3.fig:
+          cache: true
+          persist: true
+      - results/LocationSensitivity/intermed_h_power_matrix_4.fig:
+          cache: true
+          persist: true
+      - results/LocationSensitivity/intermed_h_probability_PDF_1.fig:
+          cache: true
+          persist: true
+    desc: Automatically generated from the
+      'analysis/outputs/LocationSensitivity' stage in calkit.yaml. Changes made
+      here will be overwritten.
+  analysis/outputs/Meem:
+    cmd: calkit detect stage-outputs analysis --item Meem
+    deps:
+      - dev/calkit/Meem/analysis-outputs.json
+      - results/Meem/intermed.mat
+    outs:
+      - results/Meem/intermed_b_vector_fig_1.fig:
+          cache: true
+          persist: true
+      - results/Meem/intermed_figHydroCoeff_1.fig:
+          cache: true
+          persist: true
+      - results/Meem/intermed_figSparsity_1.fig:
+          cache: true
+          persist: true
+      - results/Meem/intermed_figVelMatch_1.fig:
+          cache: true
+          persist: true
+      - results/Meem/intermed_figPotMatch_1.fig:
+          cache: true
+          persist: true
+      - results/Meem/intermed_fig_convergence_vs_omega_1.fig:
+          cache: true
+          persist: true
+      - results/Meem/intermed_fig_convergence_vs_NMK_1.fig:
+          cache: true
+          persist: true
+    desc: Automatically generated from the 'analysis/outputs/Meem' stage in
+      calkit.yaml. Changes made here will be overwritten.
+  analysis/outputs/QPCircles:
+    cmd: calkit detect stage-outputs analysis --item QPCircles
+    deps:
+      - dev/calkit/QPCircles/analysis-outputs.json
+      - results/QPCircles/intermed.mat
+    outs:
+      - results/QPCircles/intermed_figure_handle_1.fig:
+          cache: true
+          persist: true
+    desc: Automatically generated from the 'analysis/outputs/QPCircles' stage in
+      calkit.yaml. Changes made here will be overwritten.
+  analysis/outputs/RunSingleFigFunc:
+    cmd: calkit detect stage-outputs analysis --item RunSingleFigFunc
+    deps:
+      - dev/calkit/RunSingleFigFunc/analysis-outputs.json
+      - results/RunSingleFigFunc/intermed.mat
+    outs:
+      - results/RunSingleFigFunc/intermed_created_figs_1.fig:
+          cache: true
+          persist: true
+      - results/RunSingleFigFunc/intermed_created_figs_2.fig:
+          cache: true
+          persist: true
+      - results/RunSingleFigFunc/intermed_created_figs_3.fig:
+          cache: true
+          persist: true
+      - results/RunSingleFigFunc/intermed_created_figs_4.fig:
+          cache: true
+          persist: true
+      - results/RunSingleFigFunc/intermed_created_figs_5.fig:
+          cache: true
+          persist: true
+      - results/RunSingleFigFunc/intermed_created_figs_6.fig:
+          cache: true
+          persist: true
+      - results/RunSingleFigFunc/intermed_created_figs_7.fig:
+          cache: true
+          persist: true
+      - results/RunSingleFigFunc/intermed_created_figs_8.fig:
+          cache: true
+          persist: true
+    desc: Automatically generated from the 'analysis/outputs/RunSingleFigFunc'
+      stage in calkit.yaml. Changes made here will be overwritten.
+  analysis/outputs/Slamming:
+    cmd: calkit detect stage-outputs analysis --item Slamming
+    deps:
+      - dev/calkit/Slamming/analysis-outputs.json
+      - results/Slamming/intermed.mat
+    outs:
+      - results/Slamming/intermed_figure_handle_1.fig:
+          cache: true
+          persist: true
+    desc: Automatically generated from the 'analysis/outputs/Slamming' stage in
+      calkit.yaml. Changes made here will be overwritten.
+  analysis/outputs/SparHydro:
+    cmd: calkit detect stage-outputs analysis --item SparHydro
+    deps:
+      - dev/calkit/SparHydro/analysis-outputs.json
+      - results/SparHydro/intermed.mat
+    outs:
+      - results/SparHydro/intermed_figure_handle_1.fig:
+          cache: true
+          persist: true
+    desc: Automatically generated from the 'analysis/outputs/SparHydro' stage in
+      calkit.yaml. Changes made here will be overwritten.
+  analysis/outputs/Validation:
+    cmd: calkit detect stage-outputs analysis --item Validation
+    deps:
+      - dev/calkit/Validation/analysis-outputs.json
+      - results/Validation/intermed.mat
+    outs:
+      - results/Validation/intermed_fig_cost_vs_N_WEC_1.fig:
+          cache: true
+          persist: true
+    desc: Automatically generated from the 'analysis/outputs/Validation' stage
+      in calkit.yaml. Changes made here will be overwritten.
+  analysis/outputs/Wecsim:
+    cmd: calkit detect stage-outputs analysis --item Wecsim
+    deps:
+      - dev/calkit/Wecsim/analysis-outputs.json
+      - results/Wecsim/intermed.mat
+    outs:
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_off_geom_wecsim.mat:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_0_meem_off_geom_wecsim.mat:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_10_geom_wecsim.mat:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_0_meem_10_geom_wecsim.mat:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_off_geom_wecsim.mat:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_0_meem_off_geom_wecsim.mat:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_10_geom_wecsim.mat:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_0_meem_10_geom_wecsim.mat:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_off_geom_report.mat:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_10_geom_report.mat:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_off_geom_report.mat:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_10_geom_report.mat:
+          cache: true
+          persist: true
+    desc: Automatically generated from the 'analysis/outputs/Wecsim' stage in
+      calkit.yaml. Changes made here will be overwritten.
   postpro/detect-inputs:
-    cmd: calkit detect stage-inputs postpro --key 16f07b83177f
+    cmd: calkit detect stage-inputs postpro --key cbcfa9c4d1ae
     deps:
       - mdocean/analysis/GenericAnalysis.m
       - mdocean/analysis/@AllFigCompare/post_process_fcn.m
       - .calkit/env-locks/matlab.json
+      - dev/calkit/AllFigCompare/postpro-inputs.json
+      - dev/calkit/AllFigCompare/analysis-outputs.json
       - mdocean/analysis/@Comparison/post_process_fcn.m
+      - dev/calkit/Comparison/postpro-inputs.json
+      - dev/calkit/Comparison/analysis-outputs.json
       - mdocean/analysis/@Constraints/post_process_fcn.m
+      - dev/calkit/Constraints/postpro-inputs.json
+      - dev/calkit/Constraints/analysis-outputs.json
       - mdocean/analysis/@Cost/post_process_fcn.m
+      - dev/calkit/Cost/postpro-inputs.json
+      - dev/calkit/Cost/analysis-outputs.json
       - mdocean/analysis/@DampingPlateStructures/post_process_fcn.m
+      - dev/calkit/DampingPlateStructures/postpro-inputs.json
+      - dev/calkit/DampingPlateStructures/analysis-outputs.json
       - mdocean/analysis/@DescFcns/post_process_fcn.m
+      - dev/calkit/DescFcns/postpro-inputs.json
+      - dev/calkit/DescFcns/analysis-outputs.json
       - mdocean/analysis/@DesignSpaceExploration/post_process_fcn.m
+      - dev/calkit/DesignSpaceExploration/postpro-inputs.json
+      - dev/calkit/DesignSpaceExploration/analysis-outputs.json
       - mdocean/analysis/@DesignVars/post_process_fcn.m
+      - dev/calkit/DesignVars/postpro-inputs.json
+      - dev/calkit/DesignVars/analysis-outputs.json
       - mdocean/analysis/@DragIntegral/post_process_fcn.m
+      - dev/calkit/DragIntegral/postpro-inputs.json
+      - dev/calkit/DragIntegral/analysis-outputs.json
       - mdocean/analysis/@FitOlaya/post_process_fcn.m
+      - dev/calkit/FitOlaya/postpro-inputs.json
+      - dev/calkit/FitOlaya/analysis-outputs.json
       - mdocean/analysis/@ForceSaturationFigFunc/post_process_fcn.m
+      - dev/calkit/ForceSaturationFigFunc/postpro-inputs.json
+      - dev/calkit/ForceSaturationFigFunc/analysis-outputs.json
       - mdocean/analysis/@GradientOptimFigFunc/post_process_fcn.m
+      - dev/calkit/GradientOptimFigFunc/postpro-inputs.json
+      - dev/calkit/GradientOptimFigFunc/analysis-outputs.json
       - mdocean/analysis/@HydroCoeffFigFunc/post_process_fcn.m
+      - dev/calkit/HydroCoeffFigFunc/postpro-inputs.json
+      - dev/calkit/HydroCoeffFigFunc/analysis-outputs.json
       - mdocean/analysis/@LocationSensitivity/post_process_fcn.m
+      - dev/calkit/LocationSensitivity/postpro-inputs.json
+      - dev/calkit/LocationSensitivity/analysis-outputs.json
       - mdocean/analysis/@Meem/post_process_fcn.m
+      - dev/calkit/Meem/postpro-inputs.json
+      - dev/calkit/Meem/analysis-outputs.json
       - mdocean/analysis/@Multistart/post_process_fcn.m
+      - dev/calkit/Multistart/postpro-inputs.json
+      - dev/calkit/Multistart/analysis-outputs.json
       - mdocean/analysis/@ParamSensitivities/post_process_fcn.m
+      - dev/calkit/ParamSensitivities/postpro-inputs.json
+      - dev/calkit/ParamSensitivities/analysis-outputs.json
       - mdocean/analysis/@Parameters/post_process_fcn.m
+      - dev/calkit/Parameters/postpro-inputs.json
+      - dev/calkit/Parameters/analysis-outputs.json
       - mdocean/analysis/@ParetoFigFunc/post_process_fcn.m
+      - dev/calkit/ParetoFigFunc/postpro-inputs.json
+      - dev/calkit/ParetoFigFunc/analysis-outputs.json
       - mdocean/analysis/@ParetoSweep/post_process_fcn.m
+      - dev/calkit/ParetoSweep/postpro-inputs.json
+      - dev/calkit/ParetoSweep/analysis-outputs.json
       - mdocean/analysis/@PtoSweep/post_process_fcn.m
+      - dev/calkit/PtoSweep/postpro-inputs.json
+      - dev/calkit/PtoSweep/analysis-outputs.json
       - mdocean/analysis/@QPCircles/post_process_fcn.m
+      - dev/calkit/QPCircles/postpro-inputs.json
+      - dev/calkit/QPCircles/analysis-outputs.json
       - mdocean/analysis/@ReadNonMatlabFigs/post_process_fcn.m
+      - dev/calkit/ReadNonMatlabFigs/postpro-inputs.json
+      - dev/calkit/ReadNonMatlabFigs/analysis-outputs.json
       - mdocean/analysis/@RunSingleFigFunc/post_process_fcn.m
+      - dev/calkit/RunSingleFigFunc/postpro-inputs.json
+      - dev/calkit/RunSingleFigFunc/analysis-outputs.json
       - mdocean/analysis/@Runtime/post_process_fcn.m
+      - dev/calkit/Runtime/postpro-inputs.json
+      - dev/calkit/Runtime/analysis-outputs.json
       - mdocean/analysis/@Slamming/post_process_fcn.m
+      - dev/calkit/Slamming/postpro-inputs.json
+      - dev/calkit/Slamming/analysis-outputs.json
       - mdocean/analysis/@SparHydro/post_process_fcn.m
+      - dev/calkit/SparHydro/postpro-inputs.json
+      - dev/calkit/SparHydro/analysis-outputs.json
       - mdocean/analysis/@SweepGeoms/post_process_fcn.m
+      - dev/calkit/SweepGeoms/postpro-inputs.json
+      - dev/calkit/SweepGeoms/analysis-outputs.json
       - mdocean/analysis/@Validation/post_process_fcn.m
+      - dev/calkit/Validation/postpro-inputs.json
+      - dev/calkit/Validation/analysis-outputs.json
       - mdocean/analysis/@Wecsim/post_process_fcn.m
+      - dev/calkit/Wecsim/postpro-inputs.json
+      - dev/calkit/Wecsim/analysis-outputs.json
     outs:
       - .calkit/detected-inputs/postpro/AllFigCompare.json:
           cache: false
@@ -396,14 +894,10 @@ stages:
       obj.run_all_from_load();"
     deps:
       - results/${item.analysis}/intermed.mat
-      - mdocean/inputs/validation/RM3-CBS.xlsx
       - mdocean/inputs/drag_integral.mat
       - mdocean/inputs/var_bounds.mat
-      - mdocean/inputs/wave_conditions/Humboldt_California_Wave Resource _SAM
-        CSV.csv
-      - mdocean/plots/non_matlab_figs/img/
-      - mdocean/plots/non_matlab_figs/pdf/
       - .calkit/detected-inputs/postpro/${item.analysis}.json
+      - dev/calkit/${item.analysis}/postpro-outputs.json
       - .calkit/env-locks/matlab.json
     outs:
       - results/${item.analysis}/end.json:
@@ -444,6 +938,2605 @@ stages:
         - Wecsim
     desc: Automatically generated from the 'postpro' stage in calkit.yaml.
       Changes made here will be overwritten.
+  postpro/outputs/AllFigCompare:
+    cmd: calkit detect stage-outputs postpro --item AllFigCompare
+    deps:
+      - dev/calkit/AllFigCompare/postpro-outputs.json
+      - results/AllFigCompare/end.json
+      - results/AllFigCompare/end.mat
+    outs:
+      - results/AllFigCompare/runtime_bar_chart.pdf:
+          cache: true
+          persist: true
+      - results/AllFigCompare/runtime_bar_chart.fig:
+          cache: true
+          persist: true
+    desc: Automatically generated from the 'postpro/outputs/AllFigCompare' stage
+      in calkit.yaml. Changes made here will be overwritten.
+  postpro/outputs/Comparison:
+    cmd: calkit detect stage-outputs postpro --item Comparison
+    deps:
+      - dev/calkit/Comparison/postpro-outputs.json
+      - results/Comparison/end.json
+      - results/Comparison/end.mat
+    outs:
+      - results/Comparison/overlaid_geometry.pdf:
+          cache: true
+          persist: true
+      - results/Comparison/overlaid_hydro_coeffs.pdf:
+          cache: true
+          persist: true
+      - results/Comparison/probability_CDF.pdf:
+          cache: true
+          persist: true
+      - results/Comparison/comparison_power_matrix.pdf:
+          cache: true
+          persist: true
+      - results/Comparison/stacked_optimal_design_vars.pdf:
+          cache: true
+          persist: true
+      - results/Comparison/stacked_optimal_outputs.pdf:
+          cache: true
+          persist: true
+      - results/Comparison/overlaid_geometry.fig:
+          cache: true
+          persist: true
+      - results/Comparison/overlaid_hydro_coeffs.fig:
+          cache: true
+          persist: true
+      - results/Comparison/probability_CDF.fig:
+          cache: true
+          persist: true
+      - results/Comparison/comparison_power_matrix.fig:
+          cache: true
+          persist: true
+      - results/Comparison/stacked_optimal_design_vars.fig:
+          cache: true
+          persist: true
+      - results/Comparison/stacked_optimal_outputs.fig:
+          cache: true
+          persist: true
+      - results/Comparison/optimal_design_vars.tex:
+          cache: false
+          persist: true
+      - results/Comparison/optimal_outputs.tex:
+          cache: false
+          persist: true
+    desc: Automatically generated from the 'postpro/outputs/Comparison' stage in
+      calkit.yaml. Changes made here will be overwritten.
+  postpro/outputs/Constraints:
+    cmd: calkit detect stage-outputs postpro --item Constraints
+    deps:
+      - dev/calkit/Constraints/postpro-outputs.json
+      - results/Constraints/end.json
+      - results/Constraints/end.mat
+    outs:
+      - results/Constraints/constraints.tex:
+          cache: false
+          persist: true
+    desc: Automatically generated from the 'postpro/outputs/Constraints' stage
+      in calkit.yaml. Changes made here will be overwritten.
+  postpro/outputs/Cost:
+    cmd: calkit detect stage-outputs postpro --item Cost
+    deps:
+      - dev/calkit/Cost/postpro-outputs.json
+      - results/Cost/end.json
+      - results/Cost/end.mat
+    outs:
+      - results/Cost/cost_parameters.tex:
+          cache: false
+          persist: true
+    desc: Automatically generated from the 'postpro/outputs/Cost' stage in
+      calkit.yaml. Changes made here will be overwritten.
+  postpro/outputs/DampingPlateStructures:
+    cmd: calkit detect stage-outputs postpro --item DampingPlateStructures
+    deps:
+      - dev/calkit/DampingPlateStructures/postpro-outputs.json
+      - results/DampingPlateStructures/end.json
+      - results/DampingPlateStructures/end.mat
+    outs:
+      - results/DampingPlateStructures/damping_plate_aspect_ratio.pdf:
+          cache: true
+          persist: true
+      - results/DampingPlateStructures/damping_plate_deflection.pdf:
+          cache: true
+          persist: true
+      - results/DampingPlateStructures/damping_plate_moment.pdf:
+          cache: true
+          persist: true
+      - results/DampingPlateStructures/damping_plate_aspect_ratio.fig:
+          cache: true
+          persist: true
+      - results/DampingPlateStructures/damping_plate_deflection.fig:
+          cache: true
+          persist: true
+      - results/DampingPlateStructures/damping_plate_moment.fig:
+          cache: true
+          persist: true
+    desc: Automatically generated from the
+      'postpro/outputs/DampingPlateStructures' stage in calkit.yaml. Changes
+      made here will be overwritten.
+  postpro/outputs/DescFcns:
+    cmd: calkit detect stage-outputs postpro --item DescFcns
+    deps:
+      - dev/calkit/DescFcns/postpro-outputs.json
+      - results/DescFcns/end.json
+      - results/DescFcns/end.mat
+    outs:
+      - results/DescFcns/saturation_desc_fcn.pdf:
+          cache: true
+          persist: true
+      - results/DescFcns/saturation_desc_fcn_alpha.pdf:
+          cache: true
+          persist: true
+      - results/DescFcns/drag_desc_fcn.pdf:
+          cache: true
+          persist: true
+      - results/DescFcns/saturation_desc_fcn.fig:
+          cache: true
+          persist: true
+      - results/DescFcns/saturation_desc_fcn_alpha.fig:
+          cache: true
+          persist: true
+      - results/DescFcns/drag_desc_fcn.fig:
+          cache: true
+          persist: true
+    desc: Automatically generated from the 'postpro/outputs/DescFcns' stage in
+      calkit.yaml. Changes made here will be overwritten.
+  postpro/outputs/DesignSpaceExploration:
+    cmd: calkit detect stage-outputs postpro --item DesignSpaceExploration
+    deps:
+      - dev/calkit/DesignSpaceExploration/postpro-outputs.json
+      - results/DesignSpaceExploration/end.json
+      - results/DesignSpaceExploration/end.mat
+    outs:
+      - results/DesignSpaceExploration/experiments_ratios.pdf:
+          cache: true
+          persist: true
+      - results/DesignSpaceExploration/experiments_ratios.fig:
+          cache: true
+          persist: true
+      - results/DesignSpaceExploration/experiments_results.tex:
+          cache: false
+          persist: true
+    desc: Automatically generated from the
+      'postpro/outputs/DesignSpaceExploration' stage in calkit.yaml. Changes
+      made here will be overwritten.
+  postpro/outputs/DesignVars:
+    cmd: calkit detect stage-outputs postpro --item DesignVars
+    deps:
+      - dev/calkit/DesignVars/postpro-outputs.json
+      - results/DesignVars/end.json
+      - results/DesignVars/end.mat
+    outs:
+      - results/DesignVars/design_vars.tex:
+          cache: false
+          persist: true
+    desc: Automatically generated from the 'postpro/outputs/DesignVars' stage in
+      calkit.yaml. Changes made here will be overwritten.
+  postpro/outputs/DragIntegral:
+    cmd: calkit detect stage-outputs postpro --item DragIntegral
+    deps:
+      - dev/calkit/DragIntegral/postpro-outputs.json
+      - results/DragIntegral/end.json
+      - results/DragIntegral/end.mat
+    outs:
+      - results/DragIntegral/drag_integral_B.pdf:
+          cache: true
+          persist: true
+      - results/DragIntegral/drag_integral_G_r.pdf:
+          cache: true
+          persist: true
+      - results/DragIntegral/drag_integral_G_i.pdf:
+          cache: true
+          persist: true
+      - results/DragIntegral/drag_integral_G_m.pdf:
+          cache: true
+          persist: true
+      - results/DragIntegral/drag_integral_G_p.pdf:
+          cache: true
+          persist: true
+      - results/DragIntegral/drag_integral_B.fig:
+          cache: true
+          persist: true
+      - results/DragIntegral/drag_integral_G_r.fig:
+          cache: true
+          persist: true
+      - results/DragIntegral/drag_integral_G_i.fig:
+          cache: true
+          persist: true
+      - results/DragIntegral/drag_integral_G_m.fig:
+          cache: true
+          persist: true
+      - results/DragIntegral/drag_integral_G_p.fig:
+          cache: true
+          persist: true
+    desc: Automatically generated from the 'postpro/outputs/DragIntegral' stage
+      in calkit.yaml. Changes made here will be overwritten.
+  postpro/outputs/FitOlaya:
+    cmd: calkit detect stage-outputs postpro --item FitOlaya
+    deps:
+      - dev/calkit/FitOlaya/postpro-outputs.json
+      - results/FitOlaya/end.json
+      - results/FitOlaya/end.mat
+    outs:
+      - results/FitOlaya/orig_3b_line_kRb_fbar.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/orig_4b_line_kRb_fbar.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/orig_12a_line_kRb_fbar.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/orig_12b_line_kRb_fbar.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/orig_12c_line_kRb_fbar.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/orig_12d_line_kRb_fbar.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case24_compare_line_kRb_fnorm.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case2_line_khRxRp_fnorm.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case2_line_khRxRp_f_over_a2.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case2_line_khRxRpa2_f_over_a2.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case2_line_khRxRp_f_over_a2H0.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case2_line_khRxRp_f_over_RxRb_aH0.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case2_line_khRxRp_f_over_RxRb_aH0_expe1.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case2_line_khRxRp_f_over_RxRb_aH0_expe1e2.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case2_line_khRxRp_f_over_RxRb_aH0_expe2.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case2_line_khRxRpa2_f_over_RxRb_aH0_expe1.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_sub_line_kRb_fnorm.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_sub_line_khRxRp_fnorm.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_sub_line_khRxRp_f_H0_cosh_N0.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_sub_loglog_khRxRpb_f_H0_expe2_sqrtkh.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_sub_loglog_khRxRpb_f_H0_expe1_sqrtkh.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_sub_loglog_khRxRpb_f_H0_expe1.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_sub_loglog_khRxRpb_f_H0_expe1_b2sqrtkh.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_sep_manual_khRxRpa2b_f_H0_expe1_sqrtkh.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_sep_auto_lnkhRxRpa2b_lnf_H0_expe1_sqrtkh.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_sep_coeffs_vs_beta.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_sep_coeffs_vs_alpha.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v1_manual_semilogx_khRxRpa4b_fv1.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v1_manual_scatter_actual_vs_pred.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v1_manual_scatter_khRxRpa2b_frac_err.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v1_auto_semilogx_khRxRpa4b_fv1.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v1_auto_scatter_actual_vs_pred.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v1_auto_scatter_khRxRpa2b_frac_err.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v1_coeffs_vs_beta.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v1_coeffs_vs_alpha.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v2_manual_loglog_khRxRpa3b_fv2.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v2_manual_scatter_actual_vs_pred.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v2_manual_scatter_khRxRpa2b_frac_err.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v2_auto_loglog_khRxRpa3b_fv2.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v2_auto_scatter_actual_vs_pred.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v2_auto_scatter_khRxRpa2b_frac_err.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v2_coeffs_vs_beta.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v2_coeffs_vs_alpha.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v3_loglog_khRxRpa3b_fv2_x15.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v3_scatter_actual_vs_pred.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v3_scatter_khRxRpa2b_frac_err.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v4_loglog_khRxRpa2b_newform.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v4_loglog_khRxRpa2b_newform_fit_curves.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v4_coeffs_vs_beta.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v4_coeffs_vs_alpha.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v4_coeffs_vs_alpha_and_beta.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v1_auto_case2_overlay_loglog_khRxRpa2b_fv1.pdf:
+          cache: true
+          persist: true
+      - results/FitOlaya/orig_3b_line_kRb_fbar.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/orig_4b_line_kRb_fbar.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/orig_12a_line_kRb_fbar.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/orig_12b_line_kRb_fbar.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/orig_12c_line_kRb_fbar.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/orig_12d_line_kRb_fbar.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case24_compare_line_kRb_fnorm.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case2_line_khRxRp_fnorm.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case2_line_khRxRp_f_over_a2.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case2_line_khRxRpa2_f_over_a2.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case2_line_khRxRp_f_over_a2H0.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case2_line_khRxRp_f_over_RxRb_aH0.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case2_line_khRxRp_f_over_RxRb_aH0_expe1.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case2_line_khRxRp_f_over_RxRb_aH0_expe1e2.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case2_line_khRxRp_f_over_RxRb_aH0_expe2.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case2_line_khRxRpa2_f_over_RxRb_aH0_expe1.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_sub_line_kRb_fnorm.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_sub_line_khRxRp_fnorm.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_sub_line_khRxRp_f_H0_cosh_N0.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_sub_loglog_khRxRpb_f_H0_expe2_sqrtkh.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_sub_loglog_khRxRpb_f_H0_expe1_sqrtkh.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_sub_loglog_khRxRpb_f_H0_expe1.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_sub_loglog_khRxRpb_f_H0_expe1_b2sqrtkh.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_sep_manual_khRxRpa2b_f_H0_expe1_sqrtkh.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_sep_auto_lnkhRxRpa2b_lnf_H0_expe1_sqrtkh.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_sep_coeffs_vs_beta.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_sep_coeffs_vs_alpha.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v1_manual_semilogx_khRxRpa4b_fv1.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v1_manual_scatter_actual_vs_pred.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v1_manual_scatter_khRxRpa2b_frac_err.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v1_auto_semilogx_khRxRpa4b_fv1.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v1_auto_scatter_actual_vs_pred.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v1_auto_scatter_khRxRpa2b_frac_err.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v1_coeffs_vs_beta.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v1_coeffs_vs_alpha.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v2_manual_loglog_khRxRpa3b_fv2.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v2_manual_scatter_actual_vs_pred.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v2_manual_scatter_khRxRpa2b_frac_err.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v2_auto_loglog_khRxRpa3b_fv2.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v2_auto_scatter_actual_vs_pred.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v2_auto_scatter_khRxRpa2b_frac_err.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v2_coeffs_vs_beta.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v2_coeffs_vs_alpha.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v3_loglog_khRxRpa3b_fv2_x15.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v3_scatter_actual_vs_pred.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v3_scatter_khRxRpa2b_frac_err.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v4_loglog_khRxRpa2b_newform.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v4_loglog_khRxRpa2b_newform_fit_curves.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v4_coeffs_vs_beta.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v4_coeffs_vs_alpha.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v4_coeffs_vs_alpha_and_beta.fig:
+          cache: true
+          persist: true
+      - results/FitOlaya/case4_v1_auto_case2_overlay_loglog_khRxRpa2b_fv1.fig:
+          cache: true
+          persist: true
+    desc: Automatically generated from the 'postpro/outputs/FitOlaya' stage in
+      calkit.yaml. Changes made here will be overwritten.
+  postpro/outputs/ForceSaturationFigFunc:
+    cmd: calkit detect stage-outputs postpro --item ForceSaturationFigFunc
+    deps:
+      - dev/calkit/ForceSaturationFigFunc/postpro-outputs.json
+      - results/ForceSaturationFigFunc/end.json
+      - results/ForceSaturationFigFunc/end.mat
+    outs:
+      - results/ForceSaturationFigFunc/power_force_sensitivity.pdf:
+          cache: true
+          persist: true
+      - results/ForceSaturationFigFunc/runtime_sensitivity.pdf:
+          cache: true
+          persist: true
+      - results/ForceSaturationFigFunc/power_force_sensitivity.fig:
+          cache: true
+          persist: true
+      - results/ForceSaturationFigFunc/runtime_sensitivity.fig:
+          cache: true
+          persist: true
+    desc: Automatically generated from the
+      'postpro/outputs/ForceSaturationFigFunc' stage in calkit.yaml. Changes
+      made here will be overwritten.
+  postpro/outputs/GradientOptimFigFunc:
+    cmd: calkit detect stage-outputs postpro --item GradientOptimFigFunc
+    deps:
+      - dev/calkit/GradientOptimFigFunc/postpro-outputs.json
+      - results/GradientOptimFigFunc/end.json
+      - results/GradientOptimFigFunc/end.mat
+    outs:
+      - results/GradientOptimFigFunc/single_obj_opt_power_matrix.pdf:
+          cache: true
+          persist: true
+      - results/GradientOptimFigFunc/single_obj_opt_geometry.pdf:
+          cache: true
+          persist: true
+      - results/GradientOptimFigFunc/lagrange_multipliers.pdf:
+          cache: true
+          persist: true
+      - results/GradientOptimFigFunc/delta_x.pdf:
+          cache: true
+          persist: true
+      - results/GradientOptimFigFunc/single_obj_convergence.pdf:
+          cache: true
+          persist: true
+      - results/GradientOptimFigFunc/single_obj_opt_power_matrix.fig:
+          cache: true
+          persist: true
+      - results/GradientOptimFigFunc/single_obj_opt_geometry.fig:
+          cache: true
+          persist: true
+      - results/GradientOptimFigFunc/lagrange_multipliers.fig:
+          cache: true
+          persist: true
+      - results/GradientOptimFigFunc/delta_x.fig:
+          cache: true
+          persist: true
+      - results/GradientOptimFigFunc/single_obj_convergence.fig:
+          cache: true
+          persist: true
+      - results/GradientOptimFigFunc/single_obj_optim_results.tex:
+          cache: false
+          persist: true
+    desc: Automatically generated from the
+      'postpro/outputs/GradientOptimFigFunc' stage in calkit.yaml. Changes made
+      here will be overwritten.
+  postpro/outputs/HydroCoeffFigFunc:
+    cmd: calkit detect stage-outputs postpro --item HydroCoeffFigFunc
+    deps:
+      - dev/calkit/HydroCoeffFigFunc/postpro-outputs.json
+      - results/HydroCoeffFigFunc/end.json
+      - results/HydroCoeffFigFunc/end.mat
+    outs:
+      - results/HydroCoeffFigFunc/hydro_coeff_err.pdf:
+          cache: true
+          persist: true
+      - results/HydroCoeffFigFunc/hydro_coeff_err.fig:
+          cache: true
+          persist: true
+    desc: Automatically generated from the 'postpro/outputs/HydroCoeffFigFunc'
+      stage in calkit.yaml. Changes made here will be overwritten.
+  postpro/outputs/LocationSensitivity:
+    cmd: calkit detect stage-outputs postpro --item LocationSensitivity
+    deps:
+      - dev/calkit/LocationSensitivity/postpro-outputs.json
+      - results/LocationSensitivity/end.json
+      - results/LocationSensitivity/end.mat
+    outs:
+      - results/LocationSensitivity/location_1_power_matrix.pdf:
+          cache: true
+          persist: true
+      - results/LocationSensitivity/location_2_power_matrix.pdf:
+          cache: true
+          persist: true
+      - results/LocationSensitivity/location_3_power_matrix.pdf:
+          cache: true
+          persist: true
+      - results/LocationSensitivity/location_4_power_matrix.pdf:
+          cache: true
+          persist: true
+      - results/LocationSensitivity/location_probability_PDF.pdf:
+          cache: true
+          persist: true
+      - results/LocationSensitivity/location_1_power_matrix.fig:
+          cache: true
+          persist: true
+      - results/LocationSensitivity/location_2_power_matrix.fig:
+          cache: true
+          persist: true
+      - results/LocationSensitivity/location_3_power_matrix.fig:
+          cache: true
+          persist: true
+      - results/LocationSensitivity/location_4_power_matrix.fig:
+          cache: true
+          persist: true
+      - results/LocationSensitivity/location_probability_PDF.fig:
+          cache: true
+          persist: true
+      - results/LocationSensitivity/location_sensitivity.tex:
+          cache: false
+          persist: true
+    desc: Automatically generated from the 'postpro/outputs/LocationSensitivity'
+      stage in calkit.yaml. Changes made here will be overwritten.
+  postpro/outputs/Meem:
+    cmd: calkit detect stage-outputs postpro --item Meem
+    deps:
+      - dev/calkit/Meem/postpro-outputs.json
+      - results/Meem/end.json
+      - results/Meem/end.mat
+    outs:
+      - results/Meem/meem_sparsity.pdf:
+          cache: true
+          persist: true
+      - results/Meem/meem_validation.pdf:
+          cache: true
+          persist: true
+      - results/Meem/meem_matching.pdf:
+          cache: true
+          persist: true
+      - results/Meem/meem_convergence_vs_omega.pdf:
+          cache: true
+          persist: true
+      - results/Meem/meem_convergence_vs_NMK.pdf:
+          cache: true
+          persist: true
+      - results/Meem/asymptotic_b_vector.pdf:
+          cache: true
+          persist: true
+      - results/Meem/meem_sparsity.fig:
+          cache: true
+          persist: true
+      - results/Meem/meem_validation.fig:
+          cache: true
+          persist: true
+      - results/Meem/meem_matching.fig:
+          cache: true
+          persist: true
+      - results/Meem/meem_convergence_vs_omega.fig:
+          cache: true
+          persist: true
+      - results/Meem/meem_convergence_vs_NMK.fig:
+          cache: true
+          persist: true
+      - results/Meem/asymptotic_b_vector.fig:
+          cache: true
+          persist: true
+    desc: Automatically generated from the 'postpro/outputs/Meem' stage in
+      calkit.yaml. Changes made here will be overwritten.
+  postpro/outputs/Multistart:
+    cmd: calkit detect stage-outputs postpro --item Multistart
+    deps:
+      - dev/calkit/Multistart/postpro-outputs.json
+      - results/Multistart/end.json
+      - results/Multistart/end.mat
+    outs:
+      - results/Multistart/multistart_convergence_tree.pdf:
+          cache: true
+          persist: true
+      - results/Multistart/multistart_parallel_coordinates.pdf:
+          cache: true
+          persist: true
+      - results/Multistart/multistart_bar_chart.pdf:
+          cache: true
+          persist: true
+      - results/Multistart/multistart_convergence_tree.fig:
+          cache: true
+          persist: true
+      - results/Multistart/multistart_parallel_coordinates.fig:
+          cache: true
+          persist: true
+      - results/Multistart/multistart_bar_chart.fig:
+          cache: true
+          persist: true
+      - results/Multistart/multistart_results.tex:
+          cache: false
+          persist: true
+    desc: Automatically generated from the 'postpro/outputs/Multistart' stage in
+      calkit.yaml. Changes made here will be overwritten.
+  postpro/outputs/ParamSensitivities:
+    cmd: calkit detect stage-outputs postpro --item ParamSensitivities
+    deps:
+      - dev/calkit/ParamSensitivities/postpro-outputs.json
+      - results/ParamSensitivities/end.json
+      - results/ParamSensitivities/end.mat
+    outs:
+      - results/ParamSensitivities/re_optim_constraint_grid.pdf:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/post_optim_constraint_grid.pdf:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/re_optim_design_grid.pdf:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/post_optim_design_grid.pdf:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/re_optim_objective_grid.pdf:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/post_optim_re_optim_objective_grid.pdf:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/nonlinear_objectives.pdf:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/nonlinear_design_J1.pdf:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/nonlinear_design_J2.pdf:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/re_optim_objective_tornado.pdf:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/re_optim_design_tornado_x1.pdf:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/re_optim_design_tornado_x2.pdf:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/re_optim_design_tornado_x3.pdf:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/re_optim_design_tornado_x4.pdf:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/re_optim_design_tornado_x5.pdf:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/re_optim_design_tornado_x6.pdf:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/re_optim_design_tornado_x7.pdf:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/re_optim_design_tornado_x8.pdf:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/re_optim_design_tornado_x9.pdf:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/re_optim_design_tornado_x10.pdf:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/re_optim_design_tornado_x11.pdf:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/re_optim_design_tornado_x12.pdf:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/re_optim_design_tornado_J1.pdf:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/re_optim_design_tornado_J2.pdf:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/re_optim_constraint_grid.fig:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/post_optim_constraint_grid.fig:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/re_optim_design_grid.fig:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/post_optim_design_grid.fig:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/re_optim_objective_grid.fig:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/post_optim_re_optim_objective_grid.fig:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/nonlinear_objectives.fig:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/nonlinear_design_J1.fig:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/nonlinear_design_J2.fig:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/re_optim_objective_tornado.fig:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/re_optim_design_tornado_x1.fig:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/re_optim_design_tornado_x2.fig:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/re_optim_design_tornado_x3.fig:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/re_optim_design_tornado_x4.fig:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/re_optim_design_tornado_x5.fig:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/re_optim_design_tornado_x6.fig:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/re_optim_design_tornado_x7.fig:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/re_optim_design_tornado_x8.fig:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/re_optim_design_tornado_x9.fig:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/re_optim_design_tornado_x10.fig:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/re_optim_design_tornado_x11.fig:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/re_optim_design_tornado_x12.fig:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/re_optim_design_tornado_J1.fig:
+          cache: true
+          persist: true
+      - results/ParamSensitivities/re_optim_design_tornado_J2.fig:
+          cache: true
+          persist: true
+    desc: Automatically generated from the 'postpro/outputs/ParamSensitivities'
+      stage in calkit.yaml. Changes made here will be overwritten.
+  postpro/outputs/Parameters:
+    cmd: calkit detect stage-outputs postpro --item Parameters
+    deps:
+      - dev/calkit/Parameters/postpro-outputs.json
+      - results/Parameters/end.json
+      - results/Parameters/end.mat
+    outs:
+      - results/Parameters/parameters.tex:
+          cache: false
+          persist: true
+    desc: Automatically generated from the 'postpro/outputs/Parameters' stage in
+      calkit.yaml. Changes made here will be overwritten.
+  postpro/outputs/ParetoFigFunc:
+    cmd: calkit detect stage-outputs postpro --item ParetoFigFunc
+    deps:
+      - dev/calkit/ParetoFigFunc/postpro-outputs.json
+      - results/ParetoFigFunc/end.json
+      - results/ParetoFigFunc/end.mat
+    outs:
+      - results/ParetoFigFunc/pareto_front_with_design_images.pdf:
+          cache: true
+          persist: true
+      - results/ParetoFigFunc/pareto_front_LCOE_contours.pdf:
+          cache: true
+          persist: true
+      - results/ParetoFigFunc/pareto_heuristics.pdf:
+          cache: true
+          persist: true
+      - results/ParetoFigFunc/pareto_constraint_activity_damping.pdf:
+          cache: true
+          persist: true
+      - results/ParetoFigFunc/pareto_constraint_activity_reactive.pdf:
+          cache: true
+          persist: true
+      - results/ParetoFigFunc/pareto_front_with_design_images.fig:
+          cache: true
+          persist: true
+      - results/ParetoFigFunc/pareto_front_LCOE_contours.fig:
+          cache: true
+          persist: true
+      - results/ParetoFigFunc/pareto_heuristics.fig:
+          cache: true
+          persist: true
+      - results/ParetoFigFunc/pareto_constraint_activity_damping.fig:
+          cache: true
+          persist: true
+      - results/ParetoFigFunc/pareto_constraint_activity_reactive.fig:
+          cache: true
+          persist: true
+    desc: Automatically generated from the 'postpro/outputs/ParetoFigFunc' stage
+      in calkit.yaml. Changes made here will be overwritten.
+  postpro/outputs/ParetoSweep:
+    cmd: calkit detect stage-outputs postpro --item ParetoSweep
+    deps:
+      - dev/calkit/ParetoSweep/postpro-outputs.json
+      - results/ParetoSweep/end.json
+      - results/ParetoSweep/end.mat
+    outs:
+      - results/ParetoSweep/sweep_num_seeds.pdf:
+          cache: true
+          persist: true
+      - results/ParetoSweep/sweep_num_seeds.fig:
+          cache: true
+          persist: true
+    desc: Automatically generated from the 'postpro/outputs/ParetoSweep' stage
+      in calkit.yaml. Changes made here will be overwritten.
+  postpro/outputs/PtoSweep:
+    cmd: calkit detect stage-outputs postpro --item PtoSweep
+    deps:
+      - dev/calkit/PtoSweep/postpro-outputs.json
+      - results/PtoSweep/end.json
+      - results/PtoSweep/end.mat
+    outs:
+      - results/PtoSweep/pto_sweep.pdf:
+          cache: true
+          persist: true
+      - results/PtoSweep/pto_sweep_constraint_activity.pdf:
+          cache: true
+          persist: true
+      - results/PtoSweep/pto_sweep.fig:
+          cache: true
+          persist: true
+      - results/PtoSweep/pto_sweep_constraint_activity.fig:
+          cache: true
+          persist: true
+    desc: Automatically generated from the 'postpro/outputs/PtoSweep' stage in
+      calkit.yaml. Changes made here will be overwritten.
+  postpro/outputs/QPCircles:
+    cmd: calkit detect stage-outputs postpro --item QPCircles
+    deps:
+      - dev/calkit/QPCircles/postpro-outputs.json
+      - results/QPCircles/end.json
+      - results/QPCircles/end.mat
+    outs:
+      - results/QPCircles/qp_circles.pdf:
+          cache: true
+          persist: true
+      - results/QPCircles/qp_circles.fig:
+          cache: true
+          persist: true
+    desc: Automatically generated from the 'postpro/outputs/QPCircles' stage in
+      calkit.yaml. Changes made here will be overwritten.
+  postpro/outputs/ReadNonMatlabFigs:
+    cmd: calkit detect stage-outputs postpro --item ReadNonMatlabFigs
+    deps:
+      - dev/calkit/ReadNonMatlabFigs/postpro-outputs.json
+      - results/ReadNonMatlabFigs/end.json
+      - results/ReadNonMatlabFigs/end.mat
+    outs:
+      - results/ReadNonMatlabFigs/circuit_intrinsic.pdf:
+          cache: true
+          persist: true
+      - results/ReadNonMatlabFigs/circuit_pto.pdf:
+          cache: true
+          persist: true
+      - results/ReadNonMatlabFigs/circuit_kinematics.pdf:
+          cache: true
+          persist: true
+      - results/ReadNonMatlabFigs/control_method_venn_diagram.pdf:
+          cache: true
+          persist: true
+      - results/ReadNonMatlabFigs/control_analysis_flowcharts.pdf:
+          cache: true
+          persist: true
+      - results/ReadNonMatlabFigs/damping_plate_flowchart.pdf:
+          cache: true
+          persist: true
+      - results/ReadNonMatlabFigs/dimensions.pdf:
+          cache: true
+          persist: true
+      - results/ReadNonMatlabFigs/equivalent_stiffness.pdf:
+          cache: true
+          persist: true
+      - results/ReadNonMatlabFigs/FBD.pdf:
+          cache: true
+          persist: true
+      - results/ReadNonMatlabFigs/graphical_abstract_modeling.pdf:
+          cache: true
+          persist: true
+      - results/ReadNonMatlabFigs/graphical_abstract_optim.pdf:
+          cache: true
+          persist: true
+      - results/ReadNonMatlabFigs/meem_dims.pdf:
+          cache: true
+          persist: true
+      - results/ReadNonMatlabFigs/MEEM_geometry.pdf:
+          cache: true
+          persist: true
+      - results/ReadNonMatlabFigs/methodology_flowchart.pdf:
+          cache: true
+          persist: true
+      - results/ReadNonMatlabFigs/mod_freq_domain_ctrl_synthesis.pdf:
+          cache: true
+          persist: true
+      - results/ReadNonMatlabFigs/mod_freq_domain_ctrl_evaluation.pdf:
+          cache: true
+          persist: true
+      - results/ReadNonMatlabFigs/mod_freq_domain_ctrl_combined.pdf:
+          cache: true
+          persist: true
+      - results/ReadNonMatlabFigs/optimization_flowchart.pdf:
+          cache: true
+          persist: true
+      - results/ReadNonMatlabFigs/RM3_image.pdf:
+          cache: true
+          persist: true
+      - results/ReadNonMatlabFigs/section_flow.pdf:
+          cache: true
+          persist: true
+      - results/ReadNonMatlabFigs/sim_runtime.pdf:
+          cache: true
+          persist: true
+      - results/ReadNonMatlabFigs/taxonomy.pdf:
+          cache: true
+          persist: true
+      - results/ReadNonMatlabFigs/trapezoid.pdf:
+          cache: true
+          persist: true
+      - results/ReadNonMatlabFigs/xdsm.pdf:
+          cache: true
+          persist: true
+    desc: Automatically generated from the 'postpro/outputs/ReadNonMatlabFigs'
+      stage in calkit.yaml. Changes made here will be overwritten.
+  postpro/outputs/RunSingleFigFunc:
+    cmd: calkit detect stage-outputs postpro --item RunSingleFigFunc
+    deps:
+      - dev/calkit/RunSingleFigFunc/postpro-outputs.json
+      - results/RunSingleFigFunc/end.json
+      - results/RunSingleFigFunc/end.mat
+    outs:
+      - results/RunSingleFigFunc/nominal_geometry_viz.pdf:
+          cache: true
+          persist: true
+      - results/RunSingleFigFunc/nominal_power_pdf.pdf:
+          cache: true
+          persist: true
+      - results/RunSingleFigFunc/nominal_power_matrix.pdf:
+          cache: true
+          persist: true
+      - results/RunSingleFigFunc/drag_convergence.pdf:
+          cache: true
+          persist: true
+      - results/RunSingleFigFunc/ctrl_polar_plot_mult.pdf:
+          cache: true
+          persist: true
+      - results/RunSingleFigFunc/ctrl_polar_plot_gamma.pdf:
+          cache: true
+          persist: true
+      - results/RunSingleFigFunc/slamming_model_comparison_float.pdf:
+          cache: true
+          persist: true
+      - results/RunSingleFigFunc/slamming_model_comparison_spar.pdf:
+          cache: true
+          persist: true
+      - results/RunSingleFigFunc/qcqp_circles_nominal.pdf:
+          cache: true
+          persist: true
+      - results/RunSingleFigFunc/qcqp_circles_overlay.pdf:
+          cache: true
+          persist: true
+      - results/RunSingleFigFunc/nominal_geometry_viz.fig:
+          cache: true
+          persist: true
+      - results/RunSingleFigFunc/nominal_power_pdf.fig:
+          cache: true
+          persist: true
+      - results/RunSingleFigFunc/nominal_power_matrix.fig:
+          cache: true
+          persist: true
+      - results/RunSingleFigFunc/drag_convergence.fig:
+          cache: true
+          persist: true
+      - results/RunSingleFigFunc/ctrl_polar_plot_mult.fig:
+          cache: true
+          persist: true
+      - results/RunSingleFigFunc/ctrl_polar_plot_gamma.fig:
+          cache: true
+          persist: true
+      - results/RunSingleFigFunc/slamming_model_comparison_float.fig:
+          cache: true
+          persist: true
+      - results/RunSingleFigFunc/slamming_model_comparison_spar.fig:
+          cache: true
+          persist: true
+      - results/RunSingleFigFunc/qcqp_circles_nominal.fig:
+          cache: true
+          persist: true
+      - results/RunSingleFigFunc/qcqp_circles_overlay.fig:
+          cache: true
+          persist: true
+    desc: Automatically generated from the 'postpro/outputs/RunSingleFigFunc'
+      stage in calkit.yaml. Changes made here will be overwritten.
+  postpro/outputs/Runtime:
+    cmd: calkit detect stage-outputs postpro --item Runtime
+    deps:
+      - dev/calkit/Runtime/postpro-outputs.json
+      - results/Runtime/end.json
+      - results/Runtime/end.mat
+    outs:
+      - results/Runtime/dynamics_runtime.pdf:
+          cache: true
+          persist: true
+      - results/Runtime/hydro_runtime_logscale.pdf:
+          cache: true
+          persist: true
+      - results/Runtime/hydro_runtime_breakdown.pdf:
+          cache: true
+          persist: true
+      - results/Runtime/sim_runtime.pdf:
+          cache: true
+          persist: true
+      - results/Runtime/dynamics_runtime.fig:
+          cache: true
+          persist: true
+      - results/Runtime/hydro_runtime_logscale.fig:
+          cache: true
+          persist: true
+      - results/Runtime/hydro_runtime_breakdown.fig:
+          cache: true
+          persist: true
+      - results/Runtime/sim_runtime.fig:
+          cache: true
+          persist: true
+    desc: Automatically generated from the 'postpro/outputs/Runtime' stage in
+      calkit.yaml. Changes made here will be overwritten.
+  postpro/outputs/Slamming:
+    cmd: calkit detect stage-outputs postpro --item Slamming
+    deps:
+      - dev/calkit/Slamming/postpro-outputs.json
+      - results/Slamming/end.json
+      - results/Slamming/end.mat
+    outs:
+      - results/Slamming/slamming_amplitude.pdf:
+          cache: true
+          persist: true
+      - results/Slamming/slamming_amplitude.fig:
+          cache: true
+          persist: true
+    desc: Automatically generated from the 'postpro/outputs/Slamming' stage in
+      calkit.yaml. Changes made here will be overwritten.
+  postpro/outputs/SparHydro:
+    cmd: calkit detect stage-outputs postpro --item SparHydro
+    deps:
+      - dev/calkit/SparHydro/postpro-outputs.json
+      - results/SparHydro/end.json
+      - results/SparHydro/end.mat
+    outs:
+      - results/SparHydro/spar_added_mass.pdf:
+          cache: true
+          persist: true
+      - results/SparHydro/spar_added_mass.fig:
+          cache: true
+          persist: true
+    desc: Automatically generated from the 'postpro/outputs/SparHydro' stage in
+      calkit.yaml. Changes made here will be overwritten.
+  postpro/outputs/SweepGeoms:
+    cmd: calkit detect stage-outputs postpro --item SweepGeoms
+    deps:
+      - dev/calkit/SweepGeoms/postpro-outputs.json
+      - results/SweepGeoms/end.json
+      - results/SweepGeoms/end.mat
+    outs:
+      - results/SweepGeoms/sweep_geoms_parallel.pdf:
+          cache: true
+          persist: true
+      - results/SweepGeoms/sweep_geoms_scatter.pdf:
+          cache: true
+          persist: true
+      - results/SweepGeoms/sweep_geoms_line.pdf:
+          cache: true
+          persist: true
+      - results/SweepGeoms/sweep_geoms_scatter_cwr_a2.pdf:
+          cache: true
+          persist: true
+      - results/SweepGeoms/sweep_geoms_scatter_cwr_vol.pdf:
+          cache: true
+          persist: true
+      - results/SweepGeoms/sweep_geoms_scatter_cwr_sa.pdf:
+          cache: true
+          persist: true
+      - results/SweepGeoms/sweep_geoms_line_cwr_a2.pdf:
+          cache: true
+          persist: true
+      - results/SweepGeoms/sweep_geoms_line_cwr_vol.pdf:
+          cache: true
+          persist: true
+      - results/SweepGeoms/sweep_geoms_line_cwr_sa.pdf:
+          cache: true
+          persist: true
+      - results/SweepGeoms/sweep_geoms_pareto.pdf:
+          cache: true
+          persist: true
+      - results/SweepGeoms/sweep_geoms_pareto_nondim.pdf:
+          cache: true
+          persist: true
+      - results/SweepGeoms/sweep_geoms_grid_scatter.pdf:
+          cache: true
+          persist: true
+      - results/SweepGeoms/factor_grid.pdf:
+          cache: true
+          persist: true
+      - results/SweepGeoms/sweep_geoms_parallel.fig:
+          cache: true
+          persist: true
+      - results/SweepGeoms/sweep_geoms_scatter.fig:
+          cache: true
+          persist: true
+      - results/SweepGeoms/sweep_geoms_line.fig:
+          cache: true
+          persist: true
+      - results/SweepGeoms/sweep_geoms_scatter_cwr_a2.fig:
+          cache: true
+          persist: true
+      - results/SweepGeoms/sweep_geoms_scatter_cwr_vol.fig:
+          cache: true
+          persist: true
+      - results/SweepGeoms/sweep_geoms_scatter_cwr_sa.fig:
+          cache: true
+          persist: true
+      - results/SweepGeoms/sweep_geoms_line_cwr_a2.fig:
+          cache: true
+          persist: true
+      - results/SweepGeoms/sweep_geoms_line_cwr_vol.fig:
+          cache: true
+          persist: true
+      - results/SweepGeoms/sweep_geoms_line_cwr_sa.fig:
+          cache: true
+          persist: true
+      - results/SweepGeoms/sweep_geoms_pareto.fig:
+          cache: true
+          persist: true
+      - results/SweepGeoms/sweep_geoms_pareto_nondim.fig:
+          cache: true
+          persist: true
+      - results/SweepGeoms/sweep_geoms_grid_scatter.fig:
+          cache: true
+          persist: true
+      - results/SweepGeoms/factor_grid.fig:
+          cache: true
+          persist: true
+    desc: Automatically generated from the 'postpro/outputs/SweepGeoms' stage in
+      calkit.yaml. Changes made here will be overwritten.
+  postpro/outputs/Validation:
+    cmd: calkit detect stage-outputs postpro --item Validation
+    deps:
+      - dev/calkit/Validation/postpro-outputs.json
+      - results/Validation/end.json
+      - results/Validation/end.mat
+    outs:
+      - results/Validation/cost_vs_N_WEC.pdf:
+          cache: true
+          persist: true
+      - results/Validation/cost_vs_N_WEC.fig:
+          cache: true
+          persist: true
+      - results/Validation/validation_smaller.tex:
+          cache: false
+          persist: true
+      - results/Validation/validation_larger.tex:
+          cache: false
+          persist: true
+    desc: Automatically generated from the 'postpro/outputs/Validation' stage in
+      calkit.yaml. Changes made here will be overwritten.
+  postpro/outputs/Wecsim:
+    cmd: calkit detect stage-outputs postpro --item Wecsim
+    deps:
+      - dev/calkit/Wecsim/postpro-outputs.json
+      - results/Wecsim/end.json
+      - results/Wecsim/end.mat
+    outs:
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__power_mech_unsat.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__power_elec_sat.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__CW_to_CW_max.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__float_amplitude.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__relative_amplitude.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__spar_amplitude.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__PTO_damping.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__force_pto.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__float_drag_force_fund.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__spar_drag_force_fund.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__float_drag_force_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__spar_drag_force_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__float_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__spar_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__rel_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__power_mech_unsat.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__power_elec_sat.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__CW_to_CW_max.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__float_amplitude.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__relative_amplitude.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__spar_amplitude.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__PTO_damping.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__force_pto.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__float_drag_force_fund.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__spar_drag_force_fund.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__float_drag_force_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__spar_drag_force_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__float_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__spar_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__rel_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__power_mech_unsat.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__power_elec_sat.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__CW_to_CW_max.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__float_amplitude.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__relative_amplitude.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__spar_amplitude.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__PTO_damping.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__force_pto.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__float_drag_force_fund.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__spar_drag_force_fund.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__float_drag_force_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__spar_drag_force_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__float_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__spar_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__rel_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__power_mech_unsat.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__power_elec_sat.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__CW_to_CW_max.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__float_amplitude.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__relative_amplitude.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__spar_amplitude.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__PTO_damping.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__force_pto.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__float_drag_force_fund.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__spar_drag_force_fund.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__float_drag_force_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__spar_drag_force_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__float_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__spar_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__rel_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi__histogram.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__power_mech_unsat.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__power_elec_sat.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__CW_to_CW_max.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__float_amplitude.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__relative_amplitude.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__spar_amplitude.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__PTO_damping.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__force_pto.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__float_drag_force_fund.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__spar_drag_force_fund.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__float_drag_force_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__spar_drag_force_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__float_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__spar_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__rel_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__power_mech_unsat.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__power_elec_sat.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__CW_to_CW_max.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__float_amplitude.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__relative_amplitude.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__spar_amplitude.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__PTO_damping.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__force_pto.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__float_drag_force_fund.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__spar_drag_force_fund.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__float_drag_force_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__spar_drag_force_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__float_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__spar_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__rel_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__power_mech_unsat.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__power_elec_sat.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__CW_to_CW_max.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__float_amplitude.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__relative_amplitude.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__spar_amplitude.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__PTO_damping.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__force_pto.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__float_drag_force_fund.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__spar_drag_force_fund.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__float_drag_force_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__spar_drag_force_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__float_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__spar_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__rel_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__power_mech_unsat.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__power_elec_sat.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__CW_to_CW_max.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__float_amplitude.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__relative_amplitude.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__spar_amplitude.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__PTO_damping.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__force_pto.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__float_drag_force_fund.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__spar_drag_force_fund.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__float_drag_force_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__spar_drag_force_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__float_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__spar_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__rel_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single__histogram.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__power_mech_unsat.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__power_elec_sat.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__CW_to_CW_max.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__float_amplitude.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__relative_amplitude.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__spar_amplitude.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__PTO_damping.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__force_pto.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__float_drag_force_fund.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__spar_drag_force_fund.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__float_drag_force_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__spar_drag_force_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__float_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__spar_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__rel_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__power_mech_unsat.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__power_elec_sat.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__CW_to_CW_max.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__float_amplitude.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__relative_amplitude.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__spar_amplitude.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__PTO_damping.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__force_pto.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__float_drag_force_fund.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__spar_drag_force_fund.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__float_drag_force_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__spar_drag_force_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__float_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__spar_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__rel_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__power_mech_unsat.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__power_elec_sat.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__CW_to_CW_max.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__float_amplitude.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__relative_amplitude.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__spar_amplitude.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__PTO_damping.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__force_pto.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__float_drag_force_fund.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__spar_drag_force_fund.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__float_drag_force_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__spar_drag_force_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__float_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__spar_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__rel_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__power_mech_unsat.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__power_elec_sat.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__CW_to_CW_max.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__float_amplitude.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__relative_amplitude.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__spar_amplitude.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__PTO_damping.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__force_pto.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__float_drag_force_fund.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__spar_drag_force_fund.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__float_drag_force_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__spar_drag_force_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__float_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__spar_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__rel_phase.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi__histogram.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/accel_fourier_harmonics.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/drag_force_desc_fcn.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/position_THD_contour.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__power_mech_unsat.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__power_elec_sat.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__CW_to_CW_max.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__float_amplitude.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__relative_amplitude.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__spar_amplitude.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__PTO_damping.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__force_pto.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__float_drag_force_fund.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__spar_drag_force_fund.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__float_drag_force_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__spar_drag_force_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__float_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__spar_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__rel_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__power_mech_unsat.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__power_elec_sat.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__CW_to_CW_max.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__float_amplitude.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__relative_amplitude.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__spar_amplitude.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__PTO_damping.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__force_pto.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__float_drag_force_fund.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__spar_drag_force_fund.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__float_drag_force_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__spar_drag_force_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__float_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__spar_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__rel_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__power_mech_unsat.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__power_elec_sat.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__CW_to_CW_max.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__float_amplitude.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__relative_amplitude.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__spar_amplitude.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__PTO_damping.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__force_pto.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__float_drag_force_fund.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__spar_drag_force_fund.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__float_drag_force_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__spar_drag_force_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__float_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__spar_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__rel_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__power_mech_unsat.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__power_elec_sat.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__CW_to_CW_max.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__float_amplitude.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__relative_amplitude.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__spar_amplitude.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__PTO_damping.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__force_pto.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__float_drag_force_fund.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__spar_drag_force_fund.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__float_drag_force_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__spar_drag_force_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__float_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__spar_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__rel_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_multi__histogram.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__power_mech_unsat.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__power_elec_sat.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__CW_to_CW_max.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__float_amplitude.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__relative_amplitude.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__spar_amplitude.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__PTO_damping.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__force_pto.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__float_drag_force_fund.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__spar_drag_force_fund.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__float_drag_force_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__spar_drag_force_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__float_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__spar_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__rel_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__power_mech_unsat.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__power_elec_sat.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__CW_to_CW_max.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__float_amplitude.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__relative_amplitude.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__spar_amplitude.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__PTO_damping.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__force_pto.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__float_drag_force_fund.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__spar_drag_force_fund.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__float_drag_force_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__spar_drag_force_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__float_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__spar_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__rel_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__power_mech_unsat.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__power_elec_sat.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__CW_to_CW_max.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__float_amplitude.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__relative_amplitude.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__spar_amplitude.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__PTO_damping.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__force_pto.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__float_drag_force_fund.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__spar_drag_force_fund.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__float_drag_force_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__spar_drag_force_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__float_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__spar_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__rel_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__power_mech_unsat.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__power_elec_sat.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__CW_to_CW_max.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__float_amplitude.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__relative_amplitude.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__spar_amplitude.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__PTO_damping.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__force_pto.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__float_drag_force_fund.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__spar_drag_force_fund.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__float_drag_force_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__spar_drag_force_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__float_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__spar_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__rel_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_wcsm_single__histogram.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__power_mech_unsat.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__power_elec_sat.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__CW_to_CW_max.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__float_amplitude.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__relative_amplitude.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__spar_amplitude.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__PTO_damping.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__force_pto.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__float_drag_force_fund.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__spar_drag_force_fund.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__float_drag_force_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__spar_drag_force_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__float_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__spar_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__rel_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__power_mech_unsat.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__power_elec_sat.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__CW_to_CW_max.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__float_amplitude.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__relative_amplitude.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__spar_amplitude.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__PTO_damping.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__force_pto.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__float_drag_force_fund.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__spar_drag_force_fund.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__float_drag_force_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__spar_drag_force_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__float_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__spar_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__rel_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__power_mech_unsat.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__power_elec_sat.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__CW_to_CW_max.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__float_amplitude.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__relative_amplitude.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__spar_amplitude.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__PTO_damping.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__force_pto.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__float_drag_force_fund.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__spar_drag_force_fund.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__float_drag_force_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__spar_drag_force_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__float_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__spar_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__rel_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__power_mech_unsat.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__power_elec_sat.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__CW_to_CW_max.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__float_amplitude.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__relative_amplitude.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__spar_amplitude.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__PTO_damping.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__force_pto.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__float_drag_force_fund.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__spar_drag_force_fund.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__float_drag_force_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__spar_drag_force_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__float_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__spar_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__rel_phase.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_rpt_multi__histogram.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/accel_fourier_harmonics.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/drag_force_desc_fcn.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/position_THD_contour.fig:
+          cache: true
+          persist: true
+      - results/Wecsim/WECSim_errors.tex:
+          cache: false
+          persist: true
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_off_geom_wecsim.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_0_meem_off_geom_wecsim.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_10_geom_wecsim.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_0_meem_10_geom_wecsim.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_off_geom_wecsim.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_0_meem_off_geom_wecsim.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_10_geom_wecsim.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_0_meem_10_geom_wecsim.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_off_geom_report.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_10_geom_report.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_off_geom_report.pdf:
+          cache: true
+          persist: true
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_10_geom_report.pdf:
+          cache: true
+          persist: true
+    desc: Automatically generated from the 'postpro/outputs/Wecsim' stage in
+      calkit.yaml. Changes made here will be overwritten.
+  viz/detect-inputs:
+    cmd: calkit detect stage-inputs viz --key 9f35f861b361
+    deps:
+      - dev/calkit/AllFigCompare/postpro-outputs.json
+      - dev/calkit/Comparison/postpro-outputs.json
+      - dev/calkit/Constraints/postpro-outputs.json
+      - dev/calkit/Cost/postpro-outputs.json
+      - dev/calkit/DampingPlateStructures/postpro-outputs.json
+      - dev/calkit/DescFcns/postpro-outputs.json
+      - dev/calkit/DesignSpaceExploration/postpro-outputs.json
+      - dev/calkit/DesignVars/postpro-outputs.json
+      - dev/calkit/DragIntegral/postpro-outputs.json
+      - dev/calkit/FitOlaya/postpro-outputs.json
+      - dev/calkit/ForceSaturationFigFunc/postpro-outputs.json
+      - dev/calkit/GradientOptimFigFunc/postpro-outputs.json
+      - dev/calkit/HydroCoeffFigFunc/postpro-outputs.json
+      - dev/calkit/LocationSensitivity/postpro-outputs.json
+      - dev/calkit/Meem/postpro-outputs.json
+      - dev/calkit/Multistart/postpro-outputs.json
+      - dev/calkit/ParamSensitivities/postpro-outputs.json
+      - dev/calkit/Parameters/postpro-outputs.json
+      - dev/calkit/ParetoFigFunc/postpro-outputs.json
+      - dev/calkit/ParetoSweep/postpro-outputs.json
+      - dev/calkit/PtoSweep/postpro-outputs.json
+      - dev/calkit/QPCircles/postpro-outputs.json
+      - dev/calkit/ReadNonMatlabFigs/postpro-outputs.json
+      - dev/calkit/RunSingleFigFunc/postpro-outputs.json
+      - dev/calkit/Runtime/postpro-outputs.json
+      - dev/calkit/Slamming/postpro-outputs.json
+      - dev/calkit/SparHydro/postpro-outputs.json
+      - dev/calkit/SweepGeoms/postpro-outputs.json
+      - dev/calkit/Validation/postpro-outputs.json
+      - dev/calkit/Wecsim/postpro-outputs.json
+    outs:
+      - .calkit/detected-inputs/viz/AllFigCompare.json:
+          cache: false
+          persist: false
+      - .calkit/detected-inputs/viz/Comparison.json:
+          cache: false
+          persist: false
+      - .calkit/detected-inputs/viz/Constraints.json:
+          cache: false
+          persist: false
+      - .calkit/detected-inputs/viz/Cost.json:
+          cache: false
+          persist: false
+      - .calkit/detected-inputs/viz/DampingPlateStructures.json:
+          cache: false
+          persist: false
+      - .calkit/detected-inputs/viz/DescFcns.json:
+          cache: false
+          persist: false
+      - .calkit/detected-inputs/viz/DesignSpaceExploration.json:
+          cache: false
+          persist: false
+      - .calkit/detected-inputs/viz/DesignVars.json:
+          cache: false
+          persist: false
+      - .calkit/detected-inputs/viz/DragIntegral.json:
+          cache: false
+          persist: false
+      - .calkit/detected-inputs/viz/FitOlaya.json:
+          cache: false
+          persist: false
+      - .calkit/detected-inputs/viz/ForceSaturationFigFunc.json:
+          cache: false
+          persist: false
+      - .calkit/detected-inputs/viz/GradientOptimFigFunc.json:
+          cache: false
+          persist: false
+      - .calkit/detected-inputs/viz/HydroCoeffFigFunc.json:
+          cache: false
+          persist: false
+      - .calkit/detected-inputs/viz/LocationSensitivity.json:
+          cache: false
+          persist: false
+      - .calkit/detected-inputs/viz/Meem.json:
+          cache: false
+          persist: false
+      - .calkit/detected-inputs/viz/Multistart.json:
+          cache: false
+          persist: false
+      - .calkit/detected-inputs/viz/ParamSensitivities.json:
+          cache: false
+          persist: false
+      - .calkit/detected-inputs/viz/Parameters.json:
+          cache: false
+          persist: false
+      - .calkit/detected-inputs/viz/ParetoFigFunc.json:
+          cache: false
+          persist: false
+      - .calkit/detected-inputs/viz/ParetoSweep.json:
+          cache: false
+          persist: false
+      - .calkit/detected-inputs/viz/PtoSweep.json:
+          cache: false
+          persist: false
+      - .calkit/detected-inputs/viz/QPCircles.json:
+          cache: false
+          persist: false
+      - .calkit/detected-inputs/viz/ReadNonMatlabFigs.json:
+          cache: false
+          persist: false
+      - .calkit/detected-inputs/viz/RunSingleFigFunc.json:
+          cache: false
+          persist: false
+      - .calkit/detected-inputs/viz/Runtime.json:
+          cache: false
+          persist: false
+      - .calkit/detected-inputs/viz/Slamming.json:
+          cache: false
+          persist: false
+      - .calkit/detected-inputs/viz/SparHydro.json:
+          cache: false
+          persist: false
+      - .calkit/detected-inputs/viz/SweepGeoms.json:
+          cache: false
+          persist: false
+      - .calkit/detected-inputs/viz/Validation.json:
+          cache: false
+          persist: false
+      - .calkit/detected-inputs/viz/Wecsim.json:
+          cache: false
+          persist: false
+    desc: Automatically generated from the 'viz/detect-inputs' stage in
+      calkit.yaml. Changes made here will be overwritten.
   viz:
     cmd: calkit nb execute --environment pubs --no-check
       "results/fig_notebooks/${item.analysis}.ipynb"
@@ -451,7 +3544,9 @@ stages:
       - .calkit/notebooks/cleaned/results/fig_notebooks/${item.analysis}.ipynb
       - results/${item.analysis}/end.json
       - results/${item.analysis}/end.mat
+      - .calkit/detected-inputs/viz/${item.analysis}.json
       - .calkit/env-locks/pubs
+      - .calkit/env-locks/pubs-tex.json
     outs:
       - .calkit/notebooks/executed/results/fig_notebooks/${item.analysis}.ipynb:
           cache: false
@@ -627,7 +3722,23 @@ stages:
     cmd: calkit matlab -e matlab -p tests -c "run_tests('AOR')"
     deps:
       - tests/
-      - mdocean/
+      - mdocean/SAFE/
+      - mdocean/__version__.py
+      - mdocean/analysis/
+      - mdocean/inputs/
+      - mdocean/optimization/
+      - mdocean/plots/
+      - mdocean/simulation/modules/dynamics/
+      - mdocean/simulation/modules/econ/
+      - mdocean/simulation/modules/enviro.m
+      - mdocean/simulation/modules/geometry.m
+      - mdocean/simulation/modules/grid_CEM.m
+      - mdocean/simulation/modules/hydro/
+      - mdocean/simulation/modules/lin_ineq_constraints.m
+      - mdocean/simulation/modules/structures/
+      - mdocean/simulation/run/
+      - mdocean/simulation/sim_catch_warning.m
+      - mdocean/simulation/simulation.m
       - .calkit/env-locks/matlab.json
       - results/AllFigCompare/intermed.mat
       - results/Comparison/intermed.mat
@@ -672,7 +3783,23 @@ stages:
     cmd: calkit matlab -e matlab -p tests -c "run_tests('RE')"
     deps:
       - tests/
-      - mdocean/
+      - mdocean/SAFE/
+      - mdocean/__version__.py
+      - mdocean/analysis/
+      - mdocean/inputs/
+      - mdocean/optimization/
+      - mdocean/plots/
+      - mdocean/simulation/modules/dynamics/
+      - mdocean/simulation/modules/econ/
+      - mdocean/simulation/modules/enviro.m
+      - mdocean/simulation/modules/geometry.m
+      - mdocean/simulation/modules/grid_CEM.m
+      - mdocean/simulation/modules/hydro/
+      - mdocean/simulation/modules/lin_ineq_constraints.m
+      - mdocean/simulation/modules/structures/
+      - mdocean/simulation/run/
+      - mdocean/simulation/sim_catch_warning.m
+      - mdocean/simulation/simulation.m
       - .calkit/env-locks/matlab.json
       - results/AllFigCompare/intermed.mat
       - results/Comparison/intermed.mat
@@ -719,6 +3846,7 @@ stages:
     deps:
       - mdocean/plots/non_matlab_figs/xdsm.py
       - .calkit/env-locks/pubs
+      - .calkit/env-locks/pubs-tex.json
     outs:
       - mdocean/plots/non_matlab_figs/xdsm.tikz:
           cache: false
@@ -838,6 +3966,7 @@ stages:
       - results/
       - pubs/renewable-energy-mdo/numbers.json
       - .calkit/env-locks/pubs
+      - .calkit/env-locks/pubs-tex.json
     outs: []
     desc: Automatically generated from the 'check-dup-json-keys' stage in
       calkit.yaml. Changes made here will be overwritten.
@@ -1151,6 +4280,7 @@ stages:
       - pubs/applied-ocean-research-model/glossary/
       - dev/latex/Paper-Linter/settings.txt
       - .calkit/env-locks/pubs
+      - .calkit/env-locks/pubs-tex.json
     outs:
       - dev/latex/Paper-Linter/lint-aor.txt:
           cache: false
@@ -1179,6 +4309,7 @@ stages:
       - pubs/renewable-energy-mdo/glossary/
       - dev/latex/Paper-Linter/settings.txt
       - .calkit/env-locks/pubs
+      - .calkit/env-locks/pubs-tex.json
     outs:
       - dev/latex/Paper-Linter/lint-re.txt:
           cache: false
@@ -1202,6 +4333,7 @@ stages:
       - pubs/UMERC-2025-grid-value/glossary/
       - dev/latex/Paper-Linter/settings.txt
       - .calkit/env-locks/pubs
+      - .calkit/env-locks/pubs-tex.json
     outs:
       - dev/latex/Paper-Linter/lint-umerc.txt:
           cache: false
@@ -1227,6 +4359,7 @@ stages:
       - dev/latex/Paper-Linter/settings.txt
       - mdocean/simulation/modules/OpenFLASH/pubs/JFM/glossary/
       - .calkit/env-locks/pubs
+      - .calkit/env-locks/pubs-tex.json
     outs:
       - dev/latex/Paper-Linter/lint-jfm.txt:
           cache: false
@@ -1360,6 +4493,7 @@ stages:
       - mdocean/simulation/modules/OpenFLASH/pubs/JFM/jfm.bib
       - mdocean/simulation/modules/OpenFLASH/pubs/JFM/zotero-meem-refs.bib
       - .calkit/env-locks/tex
+      - mdocean/simulation/modules/OpenFLASH/pubs/JFM/glossary/glossary-symbols-jfm.tex
     outs:
       - pubs/dissertation/sampleThesis.pdf
       - pubs/dissertation/aux/:
@@ -1374,6 +4508,7 @@ stages:
       - .calkit/notebooks/cleaned/pubs/applied-ocean-research-model/view_figs.ipynb
       - pubs/applied-ocean-research-model/figs/
       - .calkit/env-locks/pubs
+      - .calkit/env-locks/pubs-tex.json
     outs:
       - .calkit/notebooks/executed/pubs/applied-ocean-research-model/view_figs.ipynb:
           cache: false
@@ -1386,6 +4521,7 @@ stages:
       - .calkit/notebooks/cleaned/pubs/renewable-energy-mdo/view_figs.ipynb
       - pubs/renewable-energy-mdo/figs/
       - .calkit/env-locks/pubs
+      - .calkit/env-locks/pubs-tex.json
     outs:
       - .calkit/notebooks/executed/pubs/renewable-energy-mdo/view_figs.ipynb:
           cache: false
@@ -1396,6 +4532,7 @@ stages:
       \"All viz stages complete\""
     deps:
       - .calkit/env-locks/pubs
+      - .calkit/env-locks/pubs-tex.json
       - .calkit/notebooks/executed/results/fig_notebooks/AllFigCompare.ipynb
       - .calkit/notebooks/executed/results/fig_notebooks/Comparison.ipynb
       - .calkit/notebooks/executed/results/fig_notebooks/Constraints.ipynb
@@ -1442,6 +4579,7 @@ stages:
       - results/Validation/end.json
       - results/Wecsim/end.json
       - .calkit/env-locks/pubs
+      - .calkit/env-locks/pubs-tex.json
     outs:
       - pubs/defense/quarto/_variables.yml:
           cache: false

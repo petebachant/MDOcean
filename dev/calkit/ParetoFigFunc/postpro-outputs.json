@@ -1,0 +1,12 @@
+[
+  "results/ParetoFigFunc/pareto_front_with_design_images.pdf",
+  "results/ParetoFigFunc/pareto_front_LCOE_contours.pdf",
+  "results/ParetoFigFunc/pareto_heuristics.pdf",
+  "results/ParetoFigFunc/pareto_constraint_activity_damping.pdf",
+  "results/ParetoFigFunc/pareto_constraint_activity_reactive.pdf",
+  "results/ParetoFigFunc/pareto_front_with_design_images.fig",
+  "results/ParetoFigFunc/pareto_front_LCOE_contours.fig",
+  "results/ParetoFigFunc/pareto_heuristics.fig",
+  "results/ParetoFigFunc/pareto_constraint_activity_damping.fig",
+  "results/ParetoFigFunc/pareto_constraint_activity_reactive.fig"
+]

@@ -70,6 +70,38 @@ classdef (Abstract) GenericAnalysis < handle
                           'end.mat' ...
                           'end.json']);
         end
+        function write_calkit_lists(obj, folder)
+            %WRITE_CALKIT_LISTS Write this analysis's non-code inputs and
+            %   its outputs as JSON lists in folder/<class name>, which the
+            %   pipeline's analysis and postpro stages read with
+            %   inputs_from_file and outputs_from_file in calkit.yaml.
+            folder = fullfile(folder, class(obj));
+            if ~isfolder(folder)
+                mkdir(folder)
+            end
+            % every analysis makes these, so calkit.yaml lists them itself
+            shared = endsWith(obj.postpro_outputs, {'end.mat', 'end.json'});
+            lists = {'analysis-inputs',  obj.extra_analysis_inputs; ...
+                     'analysis-outputs', obj.extra_analysis_outputs; ...
+                     'postpro-inputs',   obj.extra_postpro_inputs; ...
+                     'postpro-outputs',  [obj.postpro_outputs(~shared), ...
+                                          obj.extra_postpro_outputs]};
+            for i = 1:size(lists, 1)
+                paths = regexprep(strrep(lists{i,2}, '\', '/'), '^\./', '');
+                entries = cell(1, numel(paths));
+                for j = 1:numel(paths)
+                    % small text outputs are kept in git, the rest in DVC
+                    if endsWith(lists{i,1}, 'outputs') && endsWith(paths{j}, {'.tex', '.json'})
+                        entries{j} = struct('path', paths{j}, 'storage', 'git');
+                    else
+                        entries{j} = paths{j};
+                    end
+                end
+                writelines(jsonencode(entries, 'PrettyPrint', true), ...
+                           fullfile(folder, [lists{i,1} '.json']));
+            end
+        end
+
         function obj = run_analysis(obj)
             original_folder = pwd;
             mdocean_folder = fileparts(fileparts(mfilename('fullpath')));

@@ -10,6 +10,22 @@ environments:
     kind: conda
     path: pubs/environment.yaml
     python: '3.14'
+    # pyXDSM runs pdflatex
+    with:
+      - pubs-tex
+  pubs-tex:
+    kind: texlive
+    release: 2025
+    packages:
+      - pgf
+      - sfmath
+      - preview
+      - geometry
+      - amsmath
+      - grfext
+      - kvdefinekeys
+      - kvoptions
+      - kvsetkeys
   mermaid:
     kind: docker
     image: minlag/mermaid-cli:latest
@@ -180,6 +196,19 @@ pipeline:
       outputs:
         - path: pubs/dissertation/symbol-glossary-dissertation.tex
           storage: git
+    # Writes the non-code inputs and the outputs each analysis class
+    # declares to dev/calkit/<class>/, for the two stages below
+    list-analysis-paths:
+      kind: matlab-script
+      environment: matlab
+      script_path: mdocean/analysis/analysis_to_calkit.m
+      detect_inputs: true
+      inputs:
+        - mdocean/analysis/
+        - mdocean/inputs/drag_integral.mat
+      outputs:
+        - path: dev/calkit/
+          storage: git
     analysis:
       kind: matlab-command
       environment: matlab
@@ -191,14 +220,13 @@ pipeline:
       detect_inputs:
         - mdocean/analysis/GenericAnalysis.m
         - mdocean/analysis/@{analysis}/analysis_fcn.m
+      inputs_from_file: dev/calkit/{analysis}/analysis-inputs.json
       inputs:
-        - mdocean/inputs/validation/RM3-CBS.xlsx
         - mdocean/inputs/drag_integral.mat
         - mdocean/inputs/var_bounds.mat
-        - mdocean/inputs/wave_conditions/Humboldt_California_Wave Resource _SAM CSV.csv
-        - dev/hydro_coeffs/damping_plate/
       outputs:
         - results/{analysis}/intermed.mat
+      outputs_from_file: dev/calkit/{analysis}/analysis-outputs.json
     postpro:
       kind: matlab-command
       environment: matlab
@@ -210,18 +238,18 @@ pipeline:
       detect_inputs:
         - mdocean/analysis/GenericAnalysis.m
         - mdocean/analysis/@{analysis}/post_process_fcn.m
+      inputs_from_file:
+        - dev/calkit/{analysis}/postpro-inputs.json
+        - dev/calkit/{analysis}/analysis-outputs.json
       inputs:
         - results/{analysis}/intermed.mat
-        - mdocean/inputs/validation/RM3-CBS.xlsx
         - mdocean/inputs/drag_integral.mat
         - mdocean/inputs/var_bounds.mat
-        - mdocean/inputs/wave_conditions/Humboldt_California_Wave Resource _SAM CSV.csv
-        - mdocean/plots/non_matlab_figs/img/
-        - mdocean/plots/non_matlab_figs/pdf/
       outputs:
         - path: results/{analysis}/end.json
           storage: git
         - results/{analysis}/end.mat
+      outputs_from_file: dev/calkit/{analysis}/postpro-outputs.json
     viz:
       kind: jupyter-notebook
       environment: pubs
@@ -230,6 +258,7 @@ pipeline:
         - arg_name: analysis
           values:
             - parameter: analyses
+      inputs_from_file: dev/calkit/{analysis}/postpro-outputs.json
       inputs:
         - results/{analysis}/end.json
         - results/{analysis}/end.mat

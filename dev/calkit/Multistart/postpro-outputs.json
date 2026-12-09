@@ -1,0 +1,12 @@
+[
+  "results/Multistart/multistart_convergence_tree.pdf",
+  "results/Multistart/multistart_parallel_coordinates.pdf",
+  "results/Multistart/multistart_bar_chart.pdf",
+  "results/Multistart/multistart_convergence_tree.fig",
+  "results/Multistart/multistart_parallel_coordinates.fig",
+  "results/Multistart/multistart_bar_chart.fig",
+  {
+    "path": "results/Multistart/multistart_results.tex",
+    "storage": "git"
+  }
+]
