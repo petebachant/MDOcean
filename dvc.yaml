@@ -229,7 +229,7 @@ stages:
     desc: Automatically generated from the 'build-symbol-glossary-shared' stage
       in calkit.yaml. Changes made here will be overwritten.
   list-analysis-paths/detect-inputs:
-    cmd: calkit detect stage-inputs list-analysis-paths --key 7492f6ca8702
+    cmd: calkit detect stage-inputs list-analysis-paths --key e64503284998
     deps:
       - mdocean/analysis/analysis_to_calkit.m
       - .calkit/env-locks/matlab.json
@@ -253,7 +253,7 @@ stages:
     desc: Automatically generated from the 'list-analysis-paths' stage in
       calkit.yaml. Changes made here will be overwritten.
   analysis/detect-inputs:
-    cmd: calkit detect stage-inputs analysis --key 498707daf9ea
+    cmd: calkit detect stage-inputs analysis --key 60b646093790
     deps:
       - mdocean/analysis/GenericAnalysis.m
       - mdocean/analysis/@AllFigCompare/analysis_fcn.m
@@ -701,7 +701,7 @@ stages:
     desc: Automatically generated from the 'analysis/outputs/Wecsim' stage in
       calkit.yaml. Changes made here will be overwritten.
   postpro/detect-inputs:
-    cmd: calkit detect stage-inputs postpro --key cbcfa9c4d1ae
+    cmd: calkit detect stage-inputs postpro --key 9899e547fefc
     deps:
       - mdocean/analysis/GenericAnalysis.m
       - mdocean/analysis/@AllFigCompare/post_process_fcn.m
@@ -3411,7 +3411,7 @@ stages:
     desc: Automatically generated from the 'postpro/outputs/Wecsim' stage in
       calkit.yaml. Changes made here will be overwritten.
   viz/detect-inputs:
-    cmd: calkit detect stage-inputs viz --key 9f35f861b361
+    cmd: calkit detect stage-inputs viz --key b50fb0ef63ea
     deps:
       - dev/calkit/AllFigCompare/postpro-outputs.json
       - dev/calkit/Comparison/postpro-outputs.json

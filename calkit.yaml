@@ -221,13 +221,15 @@ pipeline:
       detect_inputs:
         - mdocean/analysis/GenericAnalysis.m
         - mdocean/analysis/@{analysis}/analysis_fcn.m
-      inputs_from_file: dev/calkit/{analysis}/analysis-inputs.json
       inputs:
         - mdocean/inputs/drag_integral.mat
         - mdocean/inputs/var_bounds.mat
+        - kind: list-file
+          path: dev/calkit/{analysis}/analysis-inputs.json
       outputs:
         - results/{analysis}/intermed.mat
-      outputs_from_file: dev/calkit/{analysis}/analysis-outputs.json
+        - kind: list-file
+          path: dev/calkit/{analysis}/analysis-outputs.json
     postpro:
       kind: matlab-command
       environment: matlab
@@ -239,18 +241,20 @@ pipeline:
       detect_inputs:
         - mdocean/analysis/GenericAnalysis.m
         - mdocean/analysis/@{analysis}/post_process_fcn.m
-      inputs_from_file:
-        - dev/calkit/{analysis}/postpro-inputs.json
-        - dev/calkit/{analysis}/analysis-outputs.json
       inputs:
         - results/{analysis}/intermed.mat
         - mdocean/inputs/drag_integral.mat
         - mdocean/inputs/var_bounds.mat
+        - kind: list-file
+          path: dev/calkit/{analysis}/postpro-inputs.json
+        - kind: list-file
+          path: dev/calkit/{analysis}/analysis-outputs.json
       outputs:
         - path: results/{analysis}/end.json
           storage: git
         - results/{analysis}/end.mat
-      outputs_from_file: dev/calkit/{analysis}/postpro-outputs.json
+        - kind: list-file
+          path: dev/calkit/{analysis}/postpro-outputs.json
     viz:
       kind: jupyter-notebook
       environment: pubs
@@ -259,10 +263,11 @@ pipeline:
         - arg_name: analysis
           values:
             - parameter: analyses
-      inputs_from_file: dev/calkit/{analysis}/postpro-outputs.json
       inputs:
         - results/{analysis}/end.json
         - results/{analysis}/end.mat
+        - kind: list-file
+          path: dev/calkit/{analysis}/postpro-outputs.json
       html_storage:
       executed_ipynb_storage: git
     postpro-WithTables:

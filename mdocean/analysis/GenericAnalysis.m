@@ -74,7 +74,7 @@ classdef (Abstract) GenericAnalysis < handle
             %WRITE_CALKIT_LISTS Write this analysis's non-code inputs and
             %   its outputs as JSON lists in folder/<class name>, which the
             %   pipeline's analysis and postpro stages read with
-            %   inputs_from_file and outputs_from_file in calkit.yaml.
+            %   list-file inputs and outputs in calkit.yaml.
             folder = fullfile(folder, class(obj));
             if ~isfolder(folder)
                 mkdir(folder)
