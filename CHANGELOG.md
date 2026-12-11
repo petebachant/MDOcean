@@ -1,5 +1,10 @@
 # Changelog
 ## Unreleased
+### Changed
+- Pipeline: replace the generated `analysis-*`, `postpro-*`, and `viz-*` stages with three stages iterating over an `analyses` parameter, with Calkit detecting each analysis class's code inputs. Each class's other inputs and its outputs come from lists that `analysis_to_calkit.m` writes to `dev/calkit/` in a `list-analysis-paths` stage. Removes `calkit_stages.yaml` and `update_calkit.py`.
+- Pipeline: run MATLAB stages in a `matlab` environment declaring the release, products, and `mdocean` folder on the path, replacing `add_mdocean_path()` in stage commands and the `mymatlab` script.
+- Pipeline: give the `pubs` environment `pdflatex` for pyXDSM from a `pubs-tex` TeX Live environment, instead of one installed on the machine.
+- CI: run the pipeline on a GitHub-hosted runner, with the Calkit run action setting up MATLAB from the `matlab` environment.
 
 ## [v1.5.3](https://github.com/symbiotic-engineering/MDOcean/releases/tag/v1.5.3) - 2026-11-10
 ### Added

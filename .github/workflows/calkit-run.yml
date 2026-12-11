@@ -23,9 +23,13 @@ concurrency:
 jobs:
   main:
     name: Run
-    runs-on: self-hosted
-    timeout-minutes: 1440 # 24 hours
+    runs-on: ubuntu-latest
+    timeout-minutes: 360 # GitHub-hosted limit
     steps:
+      - name: Free disk space for MATLAB and DVC data
+        uses: jlumbroso/free-disk-space@v2.0.0
+        with:
+          large-packages: false
       - name: Setup temp environment
         shell: bash
         run: |
@@ -62,6 +66,12 @@ jobs:
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git remote set-url origin https://github-actions[bot]:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
           git config merge.dvclock.driver "python dev/dvc_lock_merge.py %O %A %B"
+      # OpenFLASH's notebooks use Matplotlib's usetex, which its environments
+      # don't provide a LaTeX for
+      - name: Install LaTeX for OpenFLASH notebooks
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-fonts-recommended cm-super dvipng
       - name: Setup uv
         uses: astral-sh/setup-uv@v7
       - name: Install node.js (required for uv builds of calkit)
@@ -69,7 +79,7 @@ jobs:
         with:
           node-version: '24'
       - name: Install Calkit
-        run: uv tool install git+https://github.com/calkit/calkit.git@rmccabe-dvc-pull-warn
+        run: uv tool install git+https://github.com/calkit/calkit.git@mdocean-demo
         #run: uv tool install --upgrade calkit-python
       - name: Setup jq
         uses: dcarbone/install-jq-action@v3
@@ -79,61 +89,19 @@ jobs:
           python-version: '3.x'
       - name: Install python dependencies
         run: pip install ruamel.yaml
-      - name: Setup matlab
-        uses: matlab-actions/setup-matlab@v2
-        with:
-          cache: true
-          release: R2024b
-          products: >
-            Parallel_Computing_Toolbox
-            Global_Optimization_Toolbox
-            Optimization_Toolbox
-            Statistics_and_Machine_Learning_Toolbox
-            MATLAB_Report_Generator
-            Simulink
-            Simscape
-            Simscape_Multibody
-            Curve_Fitting_Toolbox
-            Image_Processing_Toolbox
-            MATLAB_Report_Generator
-      # - name: Add MATLAB to PATH
-      #   run: echo "/usr/local/MATLAB/R2024b/bin" >> $GITHUB_PATH
-      - name: Load run-matlab-command script (auto-licensed since public repo)
-        uses: matlab-actions/run-command@v2
-        if: always()
-        with:
-          command: disp("Hello world")
-          # Do not delete the above hello world step, loading the run-command action is required for auto-licensing to work
-      # - name: test matlab can run
-      #   run: matlab -batch "disp('Matlab is working')"
-      # - name: test matlab license server
-      #   run: | # Mask the license server IP address in logs
-      #     echo "::add-mask::$(dig +short ${{ secrets.MATLAB_LICENSE_FILE }} | tail -n 1)" 
-      #     curl -v --max-time 5 telnet://${{ env.MLM_LICENSE_FILE }}
-      #   if: always()
-      
-      - name: Generate calkit_stages.yaml
-        uses: lntutor/run-action@fix/pull-subprojects
-        with:
-          dvc_token: ${{ secrets.CALKIT_DVC_TOKEN }}
-          run_args: make-calkit-stages
-          save: false
-          cache_dvc: false
-      - name: Use calkit_stages.yaml to update calkit.yaml
-        run: python mdocean/analysis/update_calkit.py
-      - name: add any newly generated .ipynb files to git
-        run: git add results/fig_notebooks/*.ipynb
-        
+      # The run action sets up MATLAB with the release and products of the
+      # matlab environment's lock, and gets a Calkit token through OIDC when
+      # CALKIT_DVC_TOKEN isn't set, e.g., on a fork
       - name: Run Calkit build publications
         id: run_calkit_build
-        uses: calkit/run-action@v2
+        uses: calkit/calkit/actions/run@mdocean-demo
         with:
+          dvc_token: ${{ secrets.CALKIT_DVC_TOKEN }}
           run_args: --keep-going --log build-AOR-paper view-aor-figs view-re-figs build-RE-paper all-viz check-dup-json-keys build-dissertation
-          pull_dvc: false
           save: false
           cache_dvc: false
       - name: calkit save build publications
-        if: always() && 
+        if: always() && github.repository == 'symbiotic-engineering/MDOcean' &&
           (steps.run_calkit_build.conclusion == 'success' || steps.run_calkit_build.conclusion == 'failure')
         run: |
           if ! git status --porcelain | grep -vE '^.. \.calkit/' | grep -q . && dvc status -q --no-updates; then
@@ -154,7 +122,7 @@ jobs:
           fi
 
           calkit dvc pull
-          calkit save dvc.lock dvc.yaml .calkit/ calkit.yaml calkit_stages.yaml pubs/applied-ocean-research-model/numeric-results.tex pubs/renewable-energy-mdo/numeric-results.tex mdocean/plots/non_matlab_figs/img/taxonomy.svg mdocean/plots/non_matlab_figs/xdsm.tikz mdocean/plots/non_matlab_figs/xdsm.tex results/**/end.json results/**/*.tex -m "Run pipeline"
+          calkit save dvc.lock dvc.yaml .calkit/ calkit.yaml dev/calkit/ pubs/applied-ocean-research-model/numeric-results.tex pubs/renewable-energy-mdo/numeric-results.tex mdocean/plots/non_matlab_figs/img/taxonomy.svg mdocean/plots/non_matlab_figs/xdsm.tikz mdocean/plots/non_matlab_figs/xdsm.tex results/**/end.json results/**/*.tex -m "Run pipeline"
           PUSH_STATUS=$?
 
           if [ $PUSH_STATUS -ne 0 ]; then
@@ -172,14 +140,14 @@ jobs:
           
       - name: Run Calkit tests
         id: run_calkit_tests
-        uses: calkit/run-action@v2
+        uses: calkit/calkit/actions/run@mdocean-demo
         with:
           run_args: --keep-going --log test-aor test-re
           pull_dvc: false
           save: false
           cache_dvc: false
       - name: calkit save test lockfile
-        if: always() && (steps.run_calkit_tests.conclusion == 'success' || steps.run_calkit_tests.conclusion == 'failure')
+        if: always() && github.repository == 'symbiotic-engineering/MDOcean' && (steps.run_calkit_tests.conclusion == 'success' || steps.run_calkit_tests.conclusion == 'failure')
         run: |
           if ! git status --porcelain | grep -vE '^.. \.calkit/' | grep -q . && dvc status -q --no-updates; then
             exit 0
@@ -211,7 +179,7 @@ jobs:
         uses: codecov/codecov-action@v5
         if: always() && (steps.run_calkit_tests.conclusion == 'success' || steps.run_calkit_tests.conclusion == 'failure')
         with:
-          fail_ci_if_error: true
+          fail_ci_if_error: ${{ github.repository == 'symbiotic-engineering/MDOcean' }}
           directory: code-coverage
           token: ${{ secrets.CODECOV_TOKEN }}
           use_oidc: true
@@ -220,7 +188,7 @@ jobs:
         uses: codecov/codecov-action@v5
         if: always() && (steps.run_calkit_tests.conclusion == 'success' || steps.run_calkit_tests.conclusion == 'failure')
         with:
-          fail_ci_if_error: true
+          fail_ci_if_error: ${{ github.repository == 'symbiotic-engineering/MDOcean' }}
           directory: test-results
           report_type: test_results
           token: ${{ secrets.CODECOV_TOKEN }}
