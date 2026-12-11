@@ -275,7 +275,17 @@ pipeline:
       environment: _system
       command: echo "Running postprocessing for all stages with tables."
       inputs:
-        - from_stage_outputs: postpro
+        - from_stage_outputs: postpro@Comparison
+        - from_stage_outputs: postpro@Constraints
+        - from_stage_outputs: postpro@Cost
+        - from_stage_outputs: postpro@DesignSpaceExploration
+        - from_stage_outputs: postpro@DesignVars
+        - from_stage_outputs: postpro@GradientOptimFigFunc
+        - from_stage_outputs: postpro@LocationSensitivity
+        - from_stage_outputs: postpro@Multistart
+        - from_stage_outputs: postpro@Parameters
+        - from_stage_outputs: postpro@Validation
+        - from_stage_outputs: postpro@Wecsim
     all-postpro:
       kind: shell-command
       environment: _system
@@ -288,7 +298,22 @@ pipeline:
       matlab_path: tests
       command: run_tests('AOR')
       inputs:
-        - from_stage_outputs: analysis
+        - from_stage_outputs: analysis@Comparison
+        - from_stage_outputs: analysis@Cost
+        - from_stage_outputs: analysis@DampingPlateStructures
+        - from_stage_outputs: analysis@DescFcns
+        - from_stage_outputs: analysis@DesignSpaceExploration
+        - from_stage_outputs: analysis@DragIntegral
+        - from_stage_outputs: analysis@ForceSaturationFigFunc
+        - from_stage_outputs: analysis@HydroCoeffFigFunc
+        - from_stage_outputs: analysis@Meem
+        - from_stage_outputs: analysis@ReadNonMatlabFigs
+        - from_stage_outputs: analysis@RunSingleFigFunc
+        - from_stage_outputs: analysis@Runtime
+        - from_stage_outputs: analysis@Slamming
+        - from_stage_outputs: analysis@SparHydro
+        - from_stage_outputs: analysis@Validation
+        - from_stage_outputs: analysis@Wecsim
         - tests/
         - mdocean/
       outputs:
@@ -302,7 +327,19 @@ pipeline:
       matlab_path: tests
       command: run_tests('RE')
       inputs:
-        - from_stage_outputs: analysis
+        - from_stage_outputs: analysis@AllFigCompare
+        - from_stage_outputs: analysis@Comparison
+        - from_stage_outputs: analysis@Constraints
+        - from_stage_outputs: analysis@DesignSpaceExploration
+        - from_stage_outputs: analysis@DesignVars
+        - from_stage_outputs: analysis@GradientOptimFigFunc
+        - from_stage_outputs: analysis@LocationSensitivity
+        - from_stage_outputs: analysis@Multistart
+        - from_stage_outputs: analysis@ParamSensitivities
+        - from_stage_outputs: analysis@Parameters
+        - from_stage_outputs: analysis@ParetoFigFunc
+        - from_stage_outputs: analysis@ParetoSweep
+        - from_stage_outputs: analysis@ReadNonMatlabFigs
         - tests/
         - mdocean/
       outputs:
