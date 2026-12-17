@@ -203,7 +203,7 @@ pipeline:
       environment: matlab
       # Run from the project's folder, which a script stage wouldn't be
       command: analysis_to_calkit
-      detect_inputs: mdocean/analysis/analysis_to_calkit.m
+      detect_inputs: [mdocean/analysis/analysis_to_calkit.m]
       inputs:
         - mdocean/analysis/
         - mdocean/inputs/drag_integral.mat
