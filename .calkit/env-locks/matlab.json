@@ -1,0 +1,27 @@
+{
+  "add_path": [
+    {
+      "exclude": [
+        "simulation/modules/OpenFLASH"
+      ],
+      "path": "mdocean",
+      "recursive": true
+    }
+  ],
+  "lock_format": 1,
+  "packages": [],
+  "products": [
+    "Curve_Fitting_Toolbox",
+    "Global_Optimization_Toolbox",
+    "Image_Processing_Toolbox",
+    "MATLAB_Report_Generator",
+    "Optimization_Toolbox",
+    "Parallel_Computing_Toolbox",
+    "Simscape",
+    "Simscape_Multibody",
+    "Simulink",
+    "Statistics_and_Machine_Learning_Toolbox"
+  ],
+  "release": "R2025b",
+  "spec_hash": "sha256:2717f2cd79837482b8a5ac7d2b047740e0852984610662ca015894a3cf266a1a"
+}

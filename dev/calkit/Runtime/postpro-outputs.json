@@ -1,0 +1,10 @@
+[
+  "results/Runtime/dynamics_runtime.pdf",
+  "results/Runtime/hydro_runtime_logscale.pdf",
+  "results/Runtime/hydro_runtime_breakdown.pdf",
+  "results/Runtime/sim_runtime.pdf",
+  "results/Runtime/dynamics_runtime.fig",
+  "results/Runtime/hydro_runtime_logscale.fig",
+  "results/Runtime/hydro_runtime_breakdown.fig",
+  "results/Runtime/sim_runtime.fig"
+]

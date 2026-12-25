@@ -1,0 +1,14 @@
+[
+  "results/Meem/meem_sparsity.pdf",
+  "results/Meem/meem_validation.pdf",
+  "results/Meem/meem_matching.pdf",
+  "results/Meem/meem_convergence_vs_omega.pdf",
+  "results/Meem/meem_convergence_vs_NMK.pdf",
+  "results/Meem/asymptotic_b_vector.pdf",
+  "results/Meem/meem_sparsity.fig",
+  "results/Meem/meem_validation.fig",
+  "results/Meem/meem_matching.fig",
+  "results/Meem/meem_convergence_vs_omega.fig",
+  "results/Meem/meem_convergence_vs_NMK.fig",
+  "results/Meem/asymptotic_b_vector.fig"
+]

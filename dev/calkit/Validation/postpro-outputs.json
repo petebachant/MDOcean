@@ -1,0 +1,12 @@
+[
+  "results/Validation/cost_vs_N_WEC.pdf",
+  "results/Validation/cost_vs_N_WEC.fig",
+  {
+    "path": "results/Validation/validation_smaller.tex",
+    "storage": "git"
+  },
+  {
+    "path": "results/Validation/validation_larger.tex",
+    "storage": "git"
+  }
+]

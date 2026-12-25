@@ -1,0 +1,16 @@
+[
+  "results/GradientOptimFigFunc/single_obj_opt_power_matrix.pdf",
+  "results/GradientOptimFigFunc/single_obj_opt_geometry.pdf",
+  "results/GradientOptimFigFunc/lagrange_multipliers.pdf",
+  "results/GradientOptimFigFunc/delta_x.pdf",
+  "results/GradientOptimFigFunc/single_obj_convergence.pdf",
+  "results/GradientOptimFigFunc/single_obj_opt_power_matrix.fig",
+  "results/GradientOptimFigFunc/single_obj_opt_geometry.fig",
+  "results/GradientOptimFigFunc/lagrange_multipliers.fig",
+  "results/GradientOptimFigFunc/delta_x.fig",
+  "results/GradientOptimFigFunc/single_obj_convergence.fig",
+  {
+    "path": "results/GradientOptimFigFunc/single_obj_optim_results.tex",
+    "storage": "git"
+  }
+]

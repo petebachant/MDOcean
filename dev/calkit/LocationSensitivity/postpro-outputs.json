@@ -1,0 +1,16 @@
+[
+  "results/LocationSensitivity/location_1_power_matrix.pdf",
+  "results/LocationSensitivity/location_2_power_matrix.pdf",
+  "results/LocationSensitivity/location_3_power_matrix.pdf",
+  "results/LocationSensitivity/location_4_power_matrix.pdf",
+  "results/LocationSensitivity/location_probability_PDF.pdf",
+  "results/LocationSensitivity/location_1_power_matrix.fig",
+  "results/LocationSensitivity/location_2_power_matrix.fig",
+  "results/LocationSensitivity/location_3_power_matrix.fig",
+  "results/LocationSensitivity/location_4_power_matrix.fig",
+  "results/LocationSensitivity/location_probability_PDF.fig",
+  {
+    "path": "results/LocationSensitivity/location_sensitivity.tex",
+    "storage": "git"
+  }
+]
