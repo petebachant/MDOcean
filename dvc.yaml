@@ -221,7 +221,6 @@ stages:
       - pubs/renewable-energy-mdo/symbol-glossary-re.tex
       - mdocean/simulation/modules/OpenFLASH/pubs/JFM/symbol-glossary-jfm.tex
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
     outs:
       - pubs/dissertation/symbol-glossary-dissertation.tex:
           cache: false
@@ -2364,7 +2363,6 @@ stages:
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/AllFigCompare.ipynb
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
       - results/AllFigCompare/end.json
       - results/AllFigCompare/end.mat
       - results/AllFigCompare/runtime_bar_chart.pdf
@@ -2380,7 +2378,6 @@ stages:
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/Comparison.ipynb
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
       - results/Comparison/end.json
       - results/Comparison/end.mat
       - results/Comparison/overlaid_geometry.pdf
@@ -2408,7 +2405,6 @@ stages:
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/Constraints.ipynb
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
       - results/Constraints/end.json
       - results/Constraints/end.mat
       - results/Constraints/constraints.tex
@@ -2423,7 +2419,6 @@ stages:
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/Cost.ipynb
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
       - results/Cost/end.json
       - results/Cost/end.mat
       - results/Cost/cost_parameters.tex
@@ -2438,7 +2433,6 @@ stages:
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/DampingPlateStructures.ipynb
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
       - results/DampingPlateStructures/end.json
       - results/DampingPlateStructures/end.mat
       - results/DampingPlateStructures/damping_plate_aspect_ratio.pdf
@@ -2458,7 +2452,6 @@ stages:
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/DescFcns.ipynb
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
       - results/DescFcns/end.json
       - results/DescFcns/end.mat
       - results/DescFcns/saturation_desc_fcn.pdf
@@ -2478,7 +2471,6 @@ stages:
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/DesignSpaceExploration.ipynb
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
       - results/DesignSpaceExploration/end.json
       - results/DesignSpaceExploration/end.mat
       - results/DesignSpaceExploration/experiments_ratios.pdf
@@ -2495,7 +2487,6 @@ stages:
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/DesignVars.ipynb
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
       - results/DesignVars/end.json
       - results/DesignVars/end.mat
       - results/DesignVars/design_vars.tex
@@ -2510,7 +2501,6 @@ stages:
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/DragIntegral.ipynb
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
       - results/DragIntegral/end.json
       - results/DragIntegral/end.mat
       - results/DragIntegral/drag_integral_B.pdf
@@ -2534,7 +2524,6 @@ stages:
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/FitOlaya.ipynb
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
       - results/FitOlaya/end.json
       - results/FitOlaya/end.mat
       - results/FitOlaya/orig_3b_line_kRb_fbar.pdf
@@ -2652,7 +2641,6 @@ stages:
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/ForceSaturationFigFunc.ipynb
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
       - results/ForceSaturationFigFunc/end.json
       - results/ForceSaturationFigFunc/end.mat
       - results/ForceSaturationFigFunc/power_force_sensitivity.pdf
@@ -2670,7 +2658,6 @@ stages:
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/GradientOptimFigFunc.ipynb
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
       - results/GradientOptimFigFunc/end.json
       - results/GradientOptimFigFunc/end.mat
       - results/GradientOptimFigFunc/single_obj_opt_power_matrix.pdf
@@ -2695,7 +2682,6 @@ stages:
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/HydroCoeffFigFunc.ipynb
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
       - results/HydroCoeffFigFunc/end.json
       - results/HydroCoeffFigFunc/end.mat
       - results/HydroCoeffFigFunc/hydro_coeff_err.pdf
@@ -2711,7 +2697,6 @@ stages:
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/LocationSensitivity.ipynb
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
       - results/LocationSensitivity/end.json
       - results/LocationSensitivity/end.mat
       - results/LocationSensitivity/location_1_power_matrix.pdf
@@ -2736,7 +2721,6 @@ stages:
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/Meem.ipynb
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
       - results/Meem/end.json
       - results/Meem/end.mat
       - results/Meem/meem_sparsity.pdf
@@ -2762,7 +2746,6 @@ stages:
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/Multistart.ipynb
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
       - results/Multistart/end.json
       - results/Multistart/end.mat
       - results/Multistart/multistart_convergence_tree.pdf
@@ -2783,7 +2766,6 @@ stages:
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/ParamSensitivities.ipynb
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
       - results/ParamSensitivities/end.json
       - results/ParamSensitivities/end.mat
       - results/ParamSensitivities/re_optim_constraint_grid.pdf
@@ -2845,7 +2827,6 @@ stages:
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/Parameters.ipynb
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
       - results/Parameters/end.json
       - results/Parameters/end.mat
       - results/Parameters/parameters.tex
@@ -2860,7 +2841,6 @@ stages:
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/ParetoFigFunc.ipynb
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
       - results/ParetoFigFunc/end.json
       - results/ParetoFigFunc/end.mat
       - results/ParetoFigFunc/pareto_front_with_design_images.pdf
@@ -2884,7 +2864,6 @@ stages:
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/ParetoSweep.ipynb
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
       - results/ParetoSweep/end.json
       - results/ParetoSweep/end.mat
       - results/ParetoSweep/sweep_num_seeds.pdf
@@ -2900,7 +2879,6 @@ stages:
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/PtoSweep.ipynb
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
       - results/PtoSweep/end.json
       - results/PtoSweep/end.mat
       - results/PtoSweep/pto_sweep.pdf
@@ -2918,7 +2896,6 @@ stages:
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/QPCircles.ipynb
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
       - results/QPCircles/end.json
       - results/QPCircles/end.mat
       - results/QPCircles/qp_circles.pdf
@@ -2934,7 +2911,6 @@ stages:
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/ReadNonMatlabFigs.ipynb
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
       - results/ReadNonMatlabFigs/end.json
       - results/ReadNonMatlabFigs/end.mat
       - results/ReadNonMatlabFigs/circuit_intrinsic.pdf
@@ -2972,7 +2948,6 @@ stages:
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/RunSingleFigFunc.ipynb
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
       - results/RunSingleFigFunc/end.json
       - results/RunSingleFigFunc/end.mat
       - results/RunSingleFigFunc/nominal_geometry_viz.pdf
@@ -3006,7 +2981,6 @@ stages:
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/Runtime.ipynb
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
       - results/Runtime/end.json
       - results/Runtime/end.mat
       - results/Runtime/dynamics_runtime.pdf
@@ -3028,7 +3002,6 @@ stages:
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/Slamming.ipynb
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
       - results/Slamming/end.json
       - results/Slamming/end.mat
       - results/Slamming/slamming_amplitude.pdf
@@ -3044,7 +3017,6 @@ stages:
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/SparHydro.ipynb
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
       - results/SparHydro/end.json
       - results/SparHydro/end.mat
       - results/SparHydro/spar_added_mass.pdf
@@ -3060,7 +3032,6 @@ stages:
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/SweepGeoms.ipynb
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
       - results/SweepGeoms/end.json
       - results/SweepGeoms/end.mat
       - results/SweepGeoms/sweep_geoms_parallel.pdf
@@ -3100,7 +3071,6 @@ stages:
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/Validation.ipynb
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
       - results/Validation/end.json
       - results/Validation/end.mat
       - results/Validation/cost_vs_N_WEC.pdf
@@ -3118,7 +3088,6 @@ stages:
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/Wecsim.ipynb
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
       - results/Wecsim/end.json
       - results/Wecsim/end.mat
       - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__power_mech_unsat.pdf
@@ -4921,7 +4890,6 @@ stages:
     deps:
       - mdocean/plots/non_matlab_figs/xdsm.py
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
     outs:
       - mdocean/plots/non_matlab_figs/xdsm.tikz:
           cache: false
@@ -4929,9 +4897,21 @@ stages:
       - mdocean/plots/non_matlab_figs/xdsm.tex:
           cache: false
           persist: false
-      - mdocean/plots/non_matlab_figs/pdf/xdsm.pdf
+      - mdocean/plots/non_matlab_figs/diagram_styles.tex:
+          cache: false
+          persist: false
     desc: Automatically generated from the 'pyxdsm' stage in calkit.yaml.
       Changes made here will be overwritten.
+  pyxdsm-compile:
+    cmd: calkit latex build -e tex --no-check --output-dir
+      mdocean/plots/non_matlab_figs/pdf/ mdocean/plots/non_matlab_figs/xdsm.tex
+    deps:
+      - mdocean/plots/non_matlab_figs/xdsm.tex
+      - .calkit/env-locks/tex
+    outs:
+      - mdocean/plots/non_matlab_figs/pdf/xdsm.pdf
+    desc: Automatically generated from the 'pyxdsm-compile' stage in
+      calkit.yaml. Changes made here will be overwritten.
   move-re-results:
     cmd: calkit matlab -e matlab -c "move_results_to_pubs('RE');"
     deps:
@@ -5041,7 +5021,6 @@ stages:
       - results/
       - pubs/renewable-energy-mdo/numbers.json
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
     outs: []
     desc: Automatically generated from the 'check-dup-json-keys' stage in
       calkit.yaml. Changes made here will be overwritten.
@@ -5355,7 +5334,6 @@ stages:
       - pubs/applied-ocean-research-model/glossary/
       - dev/latex/Paper-Linter/settings.txt
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
     outs:
       - dev/latex/Paper-Linter/lint-aor.txt:
           cache: false
@@ -5384,7 +5362,6 @@ stages:
       - pubs/renewable-energy-mdo/glossary/
       - dev/latex/Paper-Linter/settings.txt
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
     outs:
       - dev/latex/Paper-Linter/lint-re.txt:
           cache: false
@@ -5408,7 +5385,6 @@ stages:
       - pubs/UMERC-2025-grid-value/glossary/
       - dev/latex/Paper-Linter/settings.txt
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
     outs:
       - dev/latex/Paper-Linter/lint-umerc.txt:
           cache: false
@@ -5434,7 +5410,6 @@ stages:
       - dev/latex/Paper-Linter/settings.txt
       - mdocean/simulation/modules/OpenFLASH/pubs/JFM/glossary/
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
     outs:
       - dev/latex/Paper-Linter/lint-jfm.txt:
           cache: false
@@ -5583,7 +5558,6 @@ stages:
       - .calkit/notebooks/cleaned/pubs/applied-ocean-research-model/view_figs.ipynb
       - pubs/applied-ocean-research-model/figs/
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
     outs:
       - .calkit/notebooks/executed/pubs/applied-ocean-research-model/view_figs.ipynb:
           cache: false
@@ -5596,7 +5570,6 @@ stages:
       - .calkit/notebooks/cleaned/pubs/renewable-energy-mdo/view_figs.ipynb
       - pubs/renewable-energy-mdo/figs/
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
     outs:
       - .calkit/notebooks/executed/pubs/renewable-energy-mdo/view_figs.ipynb:
           cache: false
@@ -5607,7 +5580,6 @@ stages:
       \"All viz stages complete\""
     deps:
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
       - .calkit/notebooks/executed/results/fig_notebooks/AllFigCompare.ipynb
       - .calkit/notebooks/executed/results/fig_notebooks/Comparison.ipynb
       - .calkit/notebooks/executed/results/fig_notebooks/Constraints.ipynb
@@ -5654,7 +5626,6 @@ stages:
       - results/Validation/end.json
       - results/Wecsim/end.json
       - .calkit/env-locks/pubs
-      - .calkit/env-locks/pubs-tex.json
     outs:
       - pubs/defense/quarto/_variables.yml:
           cache: false
@@ -5712,19 +5683,6 @@ stages:
           persist: false
       - pubs/defense/quarto/slides_files/
     desc: Automatically generated from the 'render-quarto-html' stage in
-      calkit.yaml. Changes made here will be overwritten.
-  render-quarto-pdf:
-    cmd: calkit xenv -n playwright --no-check -- bash --noprofile --norc -c
-      "python pubs/defense/quarto/html_to_pdf.py"
-    deps:
-      - pubs/defense/quarto/slides.html
-      - pubs/defense/quarto/html_to_pdf.py
-      - .calkit/env-locks/playwright
-    outs:
-      - pubs/defense/quarto/slides.pdf:
-          cache: true
-          persist: false
-    desc: Automatically generated from the 'render-quarto-pdf' stage in
       calkit.yaml. Changes made here will be overwritten.
   merge-ours:
     cmd: bash --noprofile --norc .calkit/stage-commands/merge-ours.sh

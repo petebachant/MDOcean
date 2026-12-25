@@ -10,25 +10,9 @@ environments:
     kind: conda
     path: pubs/environment.yaml
     python: '3.14'
-    # pyXDSM runs pdflatex
-    with:
-      - pubs-tex
-  pubs-tex:
-    kind: texlive
-    release: 2025
-    packages:
-      - pgf
-      - sfmath
-      - preview
-      - geometry
-      - amsmath
-      - grfext
-      - kvdefinekeys
-      - kvoptions
-      - kvsetkeys
   mermaid:
     kind: docker
-    image: minlag/mermaid-cli:latest
+    image: minlag/mermaid-cli:11.4.2
     description: Mermaid CLI via Docker.
     wdir: /data
     command_mode: entrypoint
@@ -47,11 +31,11 @@ environments:
     image: ghcr.io/quarto-dev/quarto:latest
     description: Quarto via Docker.
     wdir: /data
-  playwright:
-    kind: docker
-    path: pubs/defense/quarto/Dockerfile
-    description: Playwright via Docker.
-    image: playwright
+  # playwright:
+  #   kind: docker
+  #   path: pubs/defense/quarto/Dockerfile
+  #   description: Playwright via Docker.
+  #   image: playwright
   bibtex-conda:
     path: dev/latex/environment.yml
     kind: conda
@@ -351,7 +335,13 @@ pipeline:
           storage: git
         - path: mdocean/plots/non_matlab_figs/xdsm.tex
           storage: git
-        - mdocean/plots/non_matlab_figs/pdf/xdsm.pdf
+        - path: mdocean/plots/non_matlab_figs/diagram_styles.tex
+          storage: git
+    pyxdsm-compile:
+      kind: latex
+      environment: tex
+      target_path: mdocean/plots/non_matlab_figs/xdsm.tex
+      output_dir: mdocean/plots/non_matlab_figs/pdf/
     move-re-results:
       kind: matlab-command
       environment: matlab
@@ -968,22 +958,24 @@ pipeline:
         - path: pubs/defense/quarto/slides.html
           storage: git
         - pubs/defense/quarto/slides_files/
-    render-quarto-pdf:
-      kind: shell-command
-      environment: playwright
-      command: python pubs/defense/quarto/html_to_pdf.py
-      inputs:
-        - pubs/defense/quarto/slides.html
-        - pubs/defense/quarto/html_to_pdf.py
-      outputs:
-        - path: pubs/defense/quarto/slides.pdf
+    # render-quarto-pdf:
+    #   kind: shell-command
+    #   environment: playwright
+    #   command: python pubs/defense/quarto/html_to_pdf.py
+    #   inputs:
+    #     - pubs/defense/quarto/slides.html
+    #     - pubs/defense/quarto/html_to_pdf.py
+    #   outputs:
+    #     - path: pubs/defense/quarto/slides.pdf
     merge-ours:
       kind: shell-command
-      command: git fetch origin $UPSTREAM && git merge origin/$UPSTREAM <<< "o"
+      command: git fetch origin $UPSTREAM && git merge origin/$UPSTREAM 
+        <<< "o"
       environment: _system
     merge-theirs:
       kind: shell-command
-      command: git fetch origin $UPSTREAM && git merge origin/$UPSTREAM <<< "t"
+      command: git fetch origin $UPSTREAM && git merge origin/$UPSTREAM 
+        <<< "t"
       environment: _system
 publications:
   - path: pubs/applied-ocean-research-model/main.pdf

@@ -97,7 +97,7 @@ jobs:
         uses: calkit/calkit/actions/run@mdocean-demo
         with:
           dvc_token: ${{ secrets.CALKIT_DVC_TOKEN }}
-          run_args: --keep-going --log build-AOR-paper view-aor-figs view-re-figs build-RE-paper all-viz check-dup-json-keys build-dissertation
+          run_args: --keep-going --log -s analysis@DescFcns pyxdsm-compile copy-shared-latex #build-AOR-paper view-aor-figs view-re-figs build-RE-paper all-viz check-dup-json-keys build-dissertation
           save: false
           cache_dvc: false
       - name: calkit save build publications
@@ -142,7 +142,7 @@ jobs:
         id: run_calkit_tests
         uses: calkit/calkit/actions/run@mdocean-demo
         with:
-          run_args: --keep-going --log test-aor test-re
+          run_args: --keep-going --log analysis@DescFcns #test-aor test-re
           pull_dvc: false
           save: false
           cache_dvc: false

@@ -3,8 +3,19 @@
 ### Changed
 - Pipeline: replace the generated `analysis-*`, `postpro-*`, and `viz-*` stages with three stages iterating over an `analyses` parameter, with Calkit detecting each analysis class's code inputs. Each class's other inputs and its outputs come from lists that `analysis_to_calkit.m` writes to `dev/calkit/` in a `list-analysis-paths` stage. Removes `calkit_stages.yaml` and `update_calkit.py`.
 - Pipeline: run MATLAB stages in a `matlab` environment declaring the release, products, and `mdocean` folder on the path, replacing `add_mdocean_path()` in stage commands and the `mymatlab` script.
-- Pipeline: give the `pubs` environment `pdflatex` for pyXDSM from a `pubs-tex` TeX Live environment, instead of one installed on the machine.
 - CI: run the pipeline on a GitHub-hosted runner, with the Calkit run action setting up MATLAB from the `matlab` environment.
+
+## [v1.5.5](https://github.com/symbiotic-engineering/MDOcean/releases/tag/v1.5.5) - 2026-12-17
+### Changed
+- CI: run the calkit pipeline workflow on Blacksmith runners with Blacksmith's cached checkout action instead of self-hosted runners
+- CI: update to calkit version 4a67013014639926e9affe2898b9835f1527387a for run action and cli
+- Figure: improve reproducibility of `pyxdsm` by copying `diagram_styles.tex` into this repo
+- Pipeline: split the `pyxdsm` stage into separate tex-creation and compilation stages, to avoid needing tex installed in the `_system` environment
+- Pipeline: pin the mermaid Docker environment to mermaid-cli 11.4.2, since later mermaid-cli releases (e.g. 11.17.1) removed the `-f` (pdfFit) option
+
+## [v1.5.4](https://github.com/symbiotic-engineering/MDOcean/releases/tag/v1.5.4) - 2026-12-12
+### Added
+- CI: create setup-matlab.yml workflow
 
 ## [v1.5.3](https://github.com/symbiotic-engineering/MDOcean/releases/tag/v1.5.3) - 2026-11-10
 ### Added
