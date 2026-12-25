@@ -242,13 +242,11 @@ pipeline:
         - mdocean/analysis/GenericAnalysis.m
         - mdocean/analysis/@{analysis}/post_process_fcn.m
       inputs:
-        - results/{analysis}/intermed.mat
+        - from_stage_outputs: analysis@{analysis}
         - mdocean/inputs/drag_integral.mat
         - mdocean/inputs/var_bounds.mat
         - kind: list-file
           path: dev/calkit/{analysis}/postpro-inputs.json
-        - kind: list-file
-          path: dev/calkit/{analysis}/analysis-outputs.json
       outputs:
         - path: results/{analysis}/end.json
           storage: git
@@ -264,10 +262,7 @@ pipeline:
           values:
             - parameter: analyses
       inputs:
-        - results/{analysis}/end.json
-        - results/{analysis}/end.mat
-        - kind: list-file
-          path: dev/calkit/{analysis}/postpro-outputs.json
+        - from_stage_outputs: postpro@{analysis}
       html_storage:
       executed_ipynb_storage: git
     postpro-WithTables:
