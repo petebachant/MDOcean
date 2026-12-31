@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import sys
+import json
 import yaml
 import hashlib
 import subprocess
@@ -73,8 +74,45 @@ def _repo_dot_dvc_paths():
 # calkit.yaml helpers
 # -------------------------------
 
-def get_git_tracked_outputs(calkit_path=CALKIT_YAML):
-    """Return a list of output paths from calkit.yaml stages that have storage: git."""
+def _expand_iterations(stage_data, parameters):
+    """Return a stage's definition for each of its items, e.g., each analysis
+    class, with the item's values filled in, or just the stage if it has none.
+    """
+    expanded = [stage_data]
+    for iteration in stage_data.get("iterate_over") or []:
+        values = []
+        for value in iteration["values"]:
+            if isinstance(value, dict) and "parameter" in value:
+                values += parameters[value["parameter"]]
+            else:
+                values.append(value)
+        placeholder = "{" + iteration["arg_name"] + "}"
+        expanded = [
+            json.loads(json.dumps(stage).replace(placeholder, str(value)))
+            for stage in expanded
+            for value in values
+        ]
+    return expanded
+
+
+def _read_listed_outputs(list_path, commit_ref=None):
+    """Return the outputs in a JSON list file, from the commit being kept if
+    it has one, since the working tree can have the other side's.
+    """
+    content = _read_blob(f"{commit_ref}:{list_path}") if commit_ref else None
+    if content is None:
+        try:
+            content = Path(list_path).read_bytes()
+        except OSError:
+            print(f"  [WARN] {list_path} not found; the outputs it lists are left as is.")
+            return []
+    return json.loads(content)
+
+
+def get_git_tracked_outputs(calkit_path=CALKIT_YAML, commit_ref=None):
+    """Return a list of output paths from calkit.yaml stages that have storage: git,
+    including each item's of stages that iterate, and those listed in files.
+    """
     try:
         with open(calkit_path) as f:
             calkit = yaml.safe_load(f) or {}
@@ -84,10 +122,21 @@ def get_git_tracked_outputs(calkit_path=CALKIT_YAML):
 
     paths = []
     stages = (calkit.get("pipeline") or {}).get("stages", {})
-    for stage_data in stages.values():
-        if not isinstance(stage_data, dict):
-            continue
-        for out in stage_data.get("outputs", []):
+    parameters = calkit.get("parameters") or {}
+    expanded = [
+        item
+        for stage_data in stages.values()
+        if isinstance(stage_data, dict)
+        for item in _expand_iterations(stage_data, parameters)
+    ]
+    for stage_data in expanded:
+        outputs = []
+        for out in stage_data.get("outputs") or []:
+            if isinstance(out, dict) and out.get("kind") == "list-file":
+                outputs += _read_listed_outputs(_norm_path(out["path"]), commit_ref)
+            else:
+                outputs.append(out)
+        for out in outputs:
             if isinstance(out, dict) and out.get("storage") == "git":
                 p = out.get("path")
                 if p:
@@ -193,7 +242,7 @@ def checkout_git_tracked_outputs(prefer):
     stage = "2" if prefer == "O" else "3"
     commit_ref = _resolve_commit_ref(prefer)
     strategy = "ours" if prefer == "O" else "theirs"
-    paths = get_git_tracked_outputs()
+    paths = get_git_tracked_outputs(commit_ref=commit_ref)
 
     if not paths:
         return
@@ -205,8 +254,20 @@ def checkout_git_tracked_outputs(prefer):
             "(tried MERGE_HEAD, CHERRY_PICK_HEAD, REBASE_HEAD, REBASE_MERGE_HEAD). "
             "Staged conflict blobs only will be used."
         )
-    resolved = []
+    # A folder is each file in it
+    files = []
     for p in paths:
+        if p.endswith("/") and commit_ref is not None:
+            listed = subprocess.run(
+                ["git", "ls-tree", "-r", "-z", "--name-only", commit_ref, "--", p],
+                capture_output=True,
+                text=True,
+            ).stdout.split("\0")
+            files += [f for f in listed if f]
+        else:
+            files.append(p)
+    resolved = []
+    for p in files:
         # Try the commit-tree blob first — always available during a merge.
         # Fall back to the staged conflict blob, which git writes lazily and
         # may not exist yet for files other than the one currently being merged.
