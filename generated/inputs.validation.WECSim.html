@@ -6,21 +6,21 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>inputs.validation.WECSim &mdash; MDOcean v1.4.4 documentation</title>
+  <title>inputs.validation.WECSim &mdash; MDOcean v1.5.5 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=96b7ed95"></script>
+      <script src="../_static/documentation_options.js?v=431a23d5"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../_static/copybutton.js?v=f281be69"></script>
-      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
       <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"]], "displayMath": [["$$", "$$"]]}}</script>
       <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       <script src="../_static/mathjax-config.js?v=86b1d7f1"></script>
@@ -88,30 +88,7 @@
              
   <section id="inputs-validation-wecsim">
 <h1>inputs.validation.WECSim<a class="headerlink" href="#inputs-validation-wecsim" title="Link to this heading"></a></h1>
-<dl class="mat function" id="module-inputs.validation.WECSim">
-<dt class="sig sig-object mat" id="inputs.validation.WECSim.myWecSimFcn">
-<span class="sig-prename descclassname"><span class="pre">inputs.validation.WECSim.</span></span><span class="sig-name descname"><span class="pre">myWecSimFcn</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">imcr</span></em>, <em class="sig-param"><span class="pre">mcr</span></em>, <em class="sig-param"><span class="pre">pctDir</span></em>, <em class="sig-param"><span class="pre">totalNumOfWorkers</span></em>, <em class="sig-param"><span class="pre">X</span></em>, <em class="sig-param"><span class="pre">p</span></em><span class="sig-paren">)</span><a class="headerlink" href="#inputs.validation.WECSim.myWecSimFcn" title="Link to this definition"></a></dt>
-<dd><p>Function wecSimFcn</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>imcr</strong> – imcr</p></li>
-<li><p><strong>mcr</strong> – mcr</p></li>
-<li><p><strong>pctDir</strong> – pctDir</p></li>
-<li><p><strong>totalNumOfWorkers</strong> – totalNumOfWorkers</p></li>
-<li><p><strong>X</strong> – Design variable vector</p></li>
-<li><p><strong>p</strong> – Parameter struct</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>output</p>
-</dd>
-</dl>
-<p>wecSimFcn
-WEC-Sim from function executable+</p>
-</dd></dl>
-
-<dl class="mat script">
+<dl class="mat script" id="module-inputs.validation.WECSim">
 <dt class="sig sig-object mat" id="inputs.validation.WECSim.runRM3Parallel">
 <span class="sig-prename descclassname"><span class="pre">inputs.validation.WECSim.</span></span><span class="sig-name descname"><span class="pre">runRM3Parallel</span></span><a class="headerlink" href="#inputs.validation.WECSim.runRM3Parallel" title="Link to this definition"></a></dt>
 <dd><p>Copyright 2014 National Renewable Energy Laboratory and National
@@ -130,46 +107,15 @@ limitations under the License.</p>
 </dd></dl>
 
 <dl class="mat function">
-<dt class="sig sig-object mat" id="inputs.validation.WECSim.normalizeBEM">
-<span class="sig-prename descclassname"><span class="pre">inputs.validation.WECSim.</span></span><span class="sig-name descname"><span class="pre">normalizeBEM</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">hydro</span></em><span class="sig-paren">)</span><a class="headerlink" href="#inputs.validation.WECSim.normalizeBEM" title="Link to this definition"></a></dt>
-<dd><p>Function <a class="reference internal" href="#inputs.validation.WECSim.normalizeBEM" title="inputs.validation.WECSim.normalizeBEM"><code class="xref mat mat-func docutils literal notranslate"><span class="pre">normalizeBEM()</span></code></a></p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>hydro</strong> – function from WECSim</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>function from WECSim</p>
-</dd>
-</dl>
-<p>Normalizes BEM hydrodynamic coefficients in the same manner
-that WAMIT outputs are normalized. Specifically, the linear restoring
-stiffness is normalized as <span class="math notranslate nohighlight">\(C_{i,j}/(\rho g)\)</span>; added mass is normalized as
-<span class="math notranslate nohighlight">\(A_{i,j}/\rho\)</span>; radiation damping is normalized as <span class="math notranslate nohighlight">\(B_{i,j}/(\rho \omega)\)</span>; and,
-exciting forces are normalized as <span class="math notranslate nohighlight">\(X_i/(\rho g)\)</span>. And, if necessary, sort
-data according to ascending frequency.</p>
-<p>This function is not called directly by the user; it is automatically
-implemented within the <a class="reference internal" href="#inputs.validation.WECSim.readWAMIT" title="inputs.validation.WECSim.readWAMIT"><code class="xref mat mat-func docutils literal notranslate"><span class="pre">readWAMIT()</span></code></a>, readCAPYTAINE, readNEMOH, and readAQWA
-functions.</p>
-<section id="parameters">
-<h2><code class="xref mat mat-class docutils literal notranslate"><span class="pre">Parameters</span></code><a class="headerlink" href="#parameters" title="Link to this heading"></a></h2>
-<blockquote>
-<div><dl class="simple">
-<dt>hydro<span class="classifier">[1 x 1] struct</span></dt><dd><p>Structure of hydro data that will be  normalized and sorted
-depending on the value of hydro.code</p>
-</dd>
-</dl>
-</div></blockquote>
-</section>
-<section id="returns">
-<h2>Returns<a class="headerlink" href="#returns" title="Link to this heading"></a></h2>
-<blockquote>
-<div><dl class="simple">
-<dt>hydro<span class="classifier">[1 x 1] struct</span></dt><dd><p>Normalized hydro data</p>
-</dd>
-</dl>
-</div></blockquote>
-</section>
+<dt class="sig sig-object mat" id="inputs.validation.WECSim.add_wecsim_path">
+<span class="sig-prename descclassname"><span class="pre">inputs.validation.WECSim.</span></span><span class="sig-name descname"><span class="pre">add_wecsim_path</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#inputs.validation.WECSim.add_wecsim_path" title="Link to this definition"></a></dt>
+<dd><p>ADD_WECSIM_PATH Add WEC-Sim to the MATLAB path, including applying the Simulink glibc patch.</p>
 </dd></dl>
+
+<dl class="mat function">
+<dt class="sig sig-object mat" id="inputs.validation.WECSim.wecsim_var_names">
+<span class="sig-prename descclassname"><span class="pre">inputs.validation.WECSim.</span></span><span class="sig-name descname"><span class="pre">wecsim_var_names</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#inputs.validation.WECSim.wecsim_var_names" title="Link to this definition"></a></dt>
+<dd></dd></dl>
 
 <dl class="mat function">
 <dt class="sig sig-object mat" id="inputs.validation.WECSim.readWAMIT">
@@ -193,8 +139,8 @@ include the <cite>*.cfg</cite>, <cite>*.mmx</cite>, and <cite>*.hst</cite> files
 If simu.nonlinearHydro = 3 will be used, the output directory must also
 include the <cite>*.3fk</cite> and <cite>*.3sc</cite> files.</p>
 <p>See <code class="docutils literal notranslate"><span class="pre">WEC-Sim/examples/BEMIO/WAMIT</span></code> for examples of usage.</p>
-<section id="id1">
-<h2><code class="xref mat mat-class docutils literal notranslate"><span class="pre">Parameters</span></code><a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<section id="parameters">
+<h2><code class="xref mat mat-class docutils literal notranslate"><span class="pre">Parameters</span></code><a class="headerlink" href="#parameters" title="Link to this heading"></a></h2>
 <blockquote>
 <div><dl class="simple">
 <dt>hydro<span class="classifier">struct</span></dt><dd><p>Structure of hydro data that WAMIT input data will be appended to</p>
@@ -207,8 +153,8 @@ read, ‘diffraction’ (default), ‘haskind’, or ‘rao’</p>
 </dl>
 </div></blockquote>
 </section>
-<section id="id2">
-<h2>Returns<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<section id="returns">
+<h2>Returns<a class="headerlink" href="#returns" title="Link to this heading"></a></h2>
 <blockquote>
 <div><dl class="simple">
 <dt>hydro<span class="classifier">struct</span></dt><dd><p>Structure of hydro data with WAMIT data appended</p>
@@ -219,14 +165,68 @@ read, ‘diffraction’ (default), ‘haskind’, or ‘rao’</p>
 </dd></dl>
 
 <dl class="mat function">
-<dt class="sig sig-object mat" id="inputs.validation.WECSim.wecsim_var_names">
-<span class="sig-prename descclassname"><span class="pre">inputs.validation.WECSim.</span></span><span class="sig-name descname"><span class="pre">wecsim_var_names</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#inputs.validation.WECSim.wecsim_var_names" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dt class="sig sig-object mat" id="inputs.validation.WECSim.normalizeBEM">
+<span class="sig-prename descclassname"><span class="pre">inputs.validation.WECSim.</span></span><span class="sig-name descname"><span class="pre">normalizeBEM</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">hydro</span></em><span class="sig-paren">)</span><a class="headerlink" href="#inputs.validation.WECSim.normalizeBEM" title="Link to this definition"></a></dt>
+<dd><p>Function <a class="reference internal" href="#inputs.validation.WECSim.normalizeBEM" title="inputs.validation.WECSim.normalizeBEM"><code class="xref mat mat-func docutils literal notranslate"><span class="pre">normalizeBEM()</span></code></a></p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>hydro</strong> – function from WECSim</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>function from WECSim</p>
+</dd>
+</dl>
+<p>Normalizes BEM hydrodynamic coefficients in the same manner
+that WAMIT outputs are normalized. Specifically, the linear restoring
+stiffness is normalized as <span class="math notranslate nohighlight">\(C_{i,j}/(\rho g)\)</span>; added mass is normalized as
+<span class="math notranslate nohighlight">\(A_{i,j}/\rho\)</span>; radiation damping is normalized as <span class="math notranslate nohighlight">\(B_{i,j}/(\rho \omega)\)</span>; and,
+exciting forces are normalized as <span class="math notranslate nohighlight">\(X_i/(\rho g)\)</span>. And, if necessary, sort
+data according to ascending frequency.</p>
+<p>This function is not called directly by the user; it is automatically
+implemented within the <a class="reference internal" href="#inputs.validation.WECSim.readWAMIT" title="inputs.validation.WECSim.readWAMIT"><code class="xref mat mat-func docutils literal notranslate"><span class="pre">readWAMIT()</span></code></a>, readCAPYTAINE, readNEMOH, and readAQWA
+functions.</p>
+<section id="id1">
+<h2><code class="xref mat mat-class docutils literal notranslate"><span class="pre">Parameters</span></code><a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<blockquote>
+<div><dl class="simple">
+<dt>hydro<span class="classifier">[1 x 1] struct</span></dt><dd><p>Structure of hydro data that will be  normalized and sorted
+depending on the value of hydro.code</p>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="id2">
+<h2>Returns<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<blockquote>
+<div><dl class="simple">
+<dt>hydro<span class="classifier">[1 x 1] struct</span></dt><dd><p>Normalized hydro data</p>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+</dd></dl>
 
 <dl class="mat function">
-<dt class="sig sig-object mat" id="inputs.validation.WECSim.add_wecsim_path">
-<span class="sig-prename descclassname"><span class="pre">inputs.validation.WECSim.</span></span><span class="sig-name descname"><span class="pre">add_wecsim_path</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#inputs.validation.WECSim.add_wecsim_path" title="Link to this definition"></a></dt>
-<dd><p>ADD_WECSIM_PATH Add WEC-Sim to the MATLAB path, including applying the Simulink glibc patch.</p>
+<dt class="sig sig-object mat" id="inputs.validation.WECSim.myWecSimFcn">
+<span class="sig-prename descclassname"><span class="pre">inputs.validation.WECSim.</span></span><span class="sig-name descname"><span class="pre">myWecSimFcn</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">imcr</span></em>, <em class="sig-param"><span class="pre">mcr</span></em>, <em class="sig-param"><span class="pre">pctDir</span></em>, <em class="sig-param"><span class="pre">totalNumOfWorkers</span></em>, <em class="sig-param"><span class="pre">X</span></em>, <em class="sig-param"><span class="pre">p</span></em><span class="sig-paren">)</span><a class="headerlink" href="#inputs.validation.WECSim.myWecSimFcn" title="Link to this definition"></a></dt>
+<dd><p>Function wecSimFcn</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>imcr</strong> – imcr</p></li>
+<li><p><strong>mcr</strong> – mcr</p></li>
+<li><p><strong>pctDir</strong> – pctDir</p></li>
+<li><p><strong>totalNumOfWorkers</strong> – totalNumOfWorkers</p></li>
+<li><p><strong>X</strong> – Design variable vector</p></li>
+<li><p><strong>p</strong> – Parameter struct</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>output</p>
+</dd>
+</dl>
+<p>wecSimFcn
+WEC-Sim from function executable+</p>
 </dd></dl>
 
 </section>
