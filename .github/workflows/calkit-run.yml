@@ -79,7 +79,7 @@ jobs:
         with:
           node-version: '24'
       - name: Install Calkit
-        run: uv tool install git+https://github.com/calkit/calkit.git@mdocean-demo
+        run: uv tool install calkit-python==0.57.3
         #run: uv tool install --upgrade calkit-python
       - name: Setup jq
         uses: dcarbone/install-jq-action@v3
@@ -94,7 +94,7 @@ jobs:
       # CALKIT_DVC_TOKEN isn't set, e.g., on a fork
       - name: Run Calkit build publications
         id: run_calkit_build
-        uses: calkit/calkit/actions/run@mdocean-demo
+        uses: calkit/calkit/actions/run@v0.57.3
         with:
           dvc_token: ${{ secrets.CALKIT_DVC_TOKEN }}
           run_args: --keep-going --log -s analysis@DescFcns pyxdsm-compile copy-shared-latex #build-AOR-paper view-aor-figs view-re-figs build-RE-paper all-viz check-dup-json-keys build-dissertation
@@ -140,7 +140,7 @@ jobs:
           
       - name: Run Calkit tests
         id: run_calkit_tests
-        uses: calkit/calkit/actions/run@mdocean-demo
+        uses: calkit/calkit/actions/run@v0.57.3
         with:
           run_args: --keep-going --log analysis@DescFcns #test-aor test-re
           pull_dvc: false
