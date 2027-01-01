@@ -93,11 +93,11 @@ and you want the most updated version on Overleaf, use the following commands:
   # automatically performed on CI. If skipping, you should check the CI for your branch
   # (https://github.com/symbiotic-engineering/MDOcean/actions/workflows/calkit-run.yml)
   #  after pushing and confirm that the 'Run Calkit' step succeeds, and revise if not.
-  calkit run make-calkit-stages               # this line is only necessary if you added a new figure, not if you just changed the order. May take a few minutes.
-  python mdocean/analysis/update_calkit.py    # this line is only necessary if you added a new figure, not if you just changed the order
-  calkit run --log <paper-stage>              # necessary for figure order changes. May take a few minutes. 
+  # If you added a new analysis class, first add its name to ``analyses`` under ``parameters`` in calkit.yaml,
+  # and a notebook for its figures to results/fig_notebooks. New figures in an existing class need neither.
+  calkit run --log <paper-stage>              # necessary for new figures and figure order changes. May take a few minutes. 
   # Only proceed to next step if the previous step  succeeded (green check mark)
-  calkit save dvc.lock dvc.yaml .calkit/ calkit.yaml calkit_stages.yaml \
+  calkit save dvc.lock dvc.yaml .calkit/ calkit.yaml dev/calkit/ \
      pubs/<paper-folder>/numeric-results.tex results/**/end.json results/**/*.tex \
      -m "Run pipeline with updated fig order" # pipeline definition and git-tracked pipeline outputs
           

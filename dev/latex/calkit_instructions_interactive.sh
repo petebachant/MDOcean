@@ -366,10 +366,8 @@ workflow_overleaf_to_github() {
     run_step "Commit figure order update" git commit -m "update figure order"
 
     if prompt_yes_no "Run figure-order pipeline steps locally now?"; then
-      run_step "Generate calkit stages" calkit run make-calkit-stages
-      run_step "Update calkit config" python mdocean/analysis/update_calkit.py
       run_step "Run paper stage" calkit run --log "$PAPER_STAGE"
-      run_step "Save pipeline outputs" calkit save dvc.lock dvc.yaml .calkit/ calkit.yaml calkit_stages.yaml "pubs/$PAPER_FOLDER/numeric-results.tex" results/**/end.json results/**/*.tex -m "Run pipeline with updated fig order"
+      run_step "Save pipeline outputs" calkit save dvc.lock dvc.yaml .calkit/ calkit.yaml dev/calkit/ "pubs/$PAPER_FOLDER/numeric-results.tex" results/**/end.json results/**/*.tex -m "Run pipeline with updated fig order"
     else
       echo "Skipping local pipeline run; remember to verify CI for your branch."
     fi
